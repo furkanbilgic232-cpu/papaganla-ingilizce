@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Papağanla İngilizce</title>
-<meta name="claude:search" content="4. sınıf ilk dönem İngilizce konularını çocuklara öğreten çalışma uygulaması. Çocuk konu anlatımını okur, kelimeleri dinler, alıştırma yapar, test çözer ve yanlışlarını tekrarlar; ebeveyn sonuçları görür. Sarı zeminde büyük bir papağan çizimi vardır. İngilizce quiz, kelime kartı ve test uygulaması.">
+<meta name="claude:search" content="4. sınıf ilk dönem İngilizce konularını çocuklara öğreten çalışma uygulaması. Çocuk konuları küçük adımlı derslerle öğrenir, kelimeleri dinler, alıştırma yapar, test çözer ve yanlışlarını tekrarlar; ebeveyn sonuçları görür. Sarı zeminde büyük bir papağan çizimi vardır. İngilizce quiz, kelime kartı ve test uygulaması.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1329);--ink:light-dark(#2a1a3e,#f7efff);--soft:light-dark(#f4eefa,#2d2040);--line:light-dark(#d9cde6,#4b3a62);--mute:light-dark(#66567c,#c0b0d6);--sun:light-dark(#ffd02e,#5a3d00);--blue:light-dark(#1f5fe0,#8db2ff);--onblue:light-dark(#fff,#14203d);--ok:light-dark(#0b6b4f,#7fe0bd);--okbg:light-dark(#d8f5ea,#123d31);--no:light-dark(#b3261e,#ffb0a6);--nobg:light-dark(#ffe3de,#4d1d1a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1329);--ink:light-dark(#2a1a3e,#f7efff);--soft:light-dark(#f4eefa,#2d2040);--line:light-dark(#d9cde6,#4b3a62);--mute:light-dark(#66567c,#c0b0d6);--ck:light-dark(#dbe8ff,#1f3a75);--cy:light-dark(#ffdcd3,#6b2a1c);--ce:light-dark(#d3f3e4,#17503f);--cn:light-dark(#ffefb3,#5a4410);--cs:light-dark(#eadcff,#4d3382);--sun:light-dark(#ffd02e,#5a3d00);--blue:light-dark(#1f5fe0,#8db2ff);--onblue:light-dark(#fff,#14203d);--ok:light-dark(#0b6b4f,#7fe0bd);--okbg:light-dark(#d8f5ea,#123d31);--no:light-dark(#b3261e,#ffb0a6);--nobg:light-dark(#ffe3de,#4d1d1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -45,9 +45,26 @@ main>.w{padding-block:36px 64px}
 .more>div{background:var(--soft);border-radius:22px;padding:20px;display:grid;gap:10px;justify-items:start;align-content:space-between}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
 .tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.less{display:grid;gap:34px}
-.les{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px 32px;align-items:start}
-.les>div{display:grid;gap:12px}
+.unit.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;align-content:center}.unit.wide b{font-size:clamp(23px,4vw,32px)}
+.llist{display:grid;gap:10px;max-width:760px}
+.llist button{display:flex;align-items:center;gap:16px;text-align:left;min-height:66px;font-size:19px}
+.llist i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}
+.llist .dn i{background:var(--okbg);color:var(--ok)}.llist .now{background:var(--sun);border-color:var(--sun)}.llist .now i{background:var(--bg)}
+.llist span{flex:1}.llist em{font-style:normal;font-size:15px}
+.big1{font-size:clamp(20px,3.4vw,23px);line-height:1.45;font-weight:700;margin:26px 0 22px}
+.bl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.bl>span{border-radius:14px;padding:12px 16px;text-align:center;display:grid;align-content:center;min-width:52px}
+.bl b{font:800 clamp(23px,5vw,31px)/1.1 "Baloo 2",sans-serif}.bl small{font-size:15px;font-weight:700}
+.ck{background:var(--ck)}.cy{background:var(--cy)}.ce{background:var(--ce)}.cn{background:var(--cn)}.cs{background:var(--cs)}
+.bl .cx{padding-inline:0;min-width:20px}
+.sent{display:flex;align-items:center;gap:12px;margin:12px 0 20px;font-size:19px;text-align:left}.sent svg{width:26px;flex:none;color:var(--blue)}
+.pics{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.pics button{flex:1 1 140px;border:0;background:var(--soft);border-radius:20px;padding:14px 10px;display:grid;justify-items:center;gap:2px;font-weight:700;line-height:1.25}
+.pics svg{width:112px;height:112px}.pics b{font:800 24px/1.15 "Baloo 2",sans-serif}
+.pics .map{flex:0 1 230px;background:none;padding:0;margin:auto}.pics .map svg{width:100%;height:auto}
+.tb{display:grid;gap:6px;margin-bottom:20px;max-width:560px}
+.tb>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:19px;font-weight:800}
+.tb span{background:var(--ck);border-radius:12px;padding:10px 14px}.tb span+span{background:var(--cn)}
 .tip{background:var(--sun);border-radius:14px;padding:10px 14px;font-weight:700}
 .say{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-width:0 0 2px;border-radius:0;padding:10px 4px;font-weight:500;line-height:1.3}
 .say b{font-size:19px;display:block}.say svg{width:26px;flex:none;color:var(--blue)}
@@ -85,11 +102,12 @@ main>.w{padding-block:36px 64px}
 section{margin-top:34px}
 .beak{transform-origin:192px 112px}
 @media(prefers-reduced-motion:no-preference){.hero .bird{transform-origin:170px 330px;animation:sway 3.6s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(2deg)}}}
-@media(max-width:640px){.hero>.w{grid-template-columns:minmax(0,1fr)}.hero .t{padding-block:8px 0}.hero svg{max-height:270px}.les,.more{grid-template-columns:minmax(0,1fr)}.units{gap:12px}.unit>span{padding:10px 12px 14px}.unit b{font-size:19px}.unit .mute{font-size:15px;line-height:1.3}.stars svg{width:20px}.tabs button{flex:1 1 40%;padding-inline:8px}.pu{grid-template-columns:minmax(0,1fr) auto}.pu .bar{grid-column:1/-1;grid-row:2}}
+@media(max-width:640px){.unit.wide{grid-template-columns:minmax(0,1fr)}.llist em{display:none}.hero>.w{grid-template-columns:minmax(0,1fr)}.hero .t{padding-block:8px 0}.hero svg{max-height:270px}.more{grid-template-columns:minmax(0,1fr)}.units{gap:12px}.unit>span{padding:10px 12px 14px}.unit b{font-size:19px}.unit .mute{font-size:15px;line-height:1.3}.stars svg{width:20px}.tabs button{flex:1 1 40%;padding-inline:8px}.pu{grid-template-columns:minmax(0,1fr) auto}.pu .bar{grid-column:1/-1;grid-row:2}}
 </style></head><body>
 <header class="top"><div class="w"><button class="brand" data-a="home">Papağanla İngilizce</button><button data-a="parent">Ebeveyn</button></div></header>
 <div id="app"><div class="hero"><div class="w"><div class="t"><h1>Hello! Bugün ne çalışalım?</h1></div></div></div></div>
-<script src="content.js"></script>
+<script src="content.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -119,7 +137,20 @@ const heroArt=`<svg viewBox="0 0 420 430" role="img" aria-label="Dalda oturan k�
 <path d="M128 332v22M142 332v24M172 333v22M186 332v22" stroke="#2a1a3e" stroke-width="9" stroke-linecap="round"/>
 <path d="M286 200h108q18 0 18 18v44q0 18-18 18h-74l-26 24 4-24h-12q-18 0-18-18v-44q0-18 18-18Z" fill="#fff"/><text x="340" y="252" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="36" fill="#2a1a3e">Hello!</text></svg>`;
 const face=`<svg class="p" viewBox="96 16 210 180" aria-hidden="true">${parrot()}</svg>`;
+const head=(x,y,s,c,g,hr='#4a2413')=>`<g transform="translate(${x} ${y}) scale(${s})">${g?`<path d="M-31-6C-36-46 36-46 31-6L36 34H-36Z" fill="${hr}"/>`:''}<path d="M-36 62Q-34 30 0 30T36 62Z" fill="${c}"/><path d="M-9 20h18v14q-9 7-18 0z" fill="#e9b98c"/><circle r="26" fill="#ffd9b0"/>${g?`<path d="M-27-2C-28-36 28-36 27-2C16-6 6-12 2-20C-4-10-14-4-27-2Z" fill="${hr}"/>`:`<path d="M-27-4C-30-38 30-38 27-4C20-16 6-18-6-17C-16-16-22-12-27-4Z" fill="${hr}"/>`}<circle cx="-9" cy="3" r="3" fill="#2a1a3e"/><circle cx="9" cy="3" r="3" fill="#2a1a3e"/><path d="M-7 12q7 6 14 0" stroke="#2a1a3e" stroke-width="2.500" fill="none" stroke-linecap="round"/></g>`;
+const kidpen=(x,s)=>`<g transform="translate(${x} 0) scale(${s})"><path d="M0 60v-44l6-12 6 12v44z" fill="#e8372c"/><path d="M3 10l3-6 3 6z" fill="#2a1a3e"/></g>`;
+const pic={
+me:`<circle cx="60" cy="60" r="58" fill="#ffd02e"/>${head(60,54,1,'#1f5fe0',0)}<path d="M84 104q-8-14-20-12" stroke="#ffd9b0" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+boy:`<circle cx="60" cy="60" r="58" fill="#8fd0ff"/>${head(60,56,1,'#e8372c',0,'#2a1a3e')}`,
+girl:`<circle cx="60" cy="60" r="58" fill="#ffb08e"/>${head(60,56,1,'#8c5be8',1)}`,
+cat:`<circle cx="60" cy="60" r="58" fill="#7fd6b4"/><path d="M34 60L32 26l20 14h16l20-14-2 34q0 30-26 30T34 60Z" fill="#ff9d2e"/><path d="M38 118q0-32 22-32t22 32z" fill="#ff9d2e"/><path d="M50 118q0-18 10-18t10 18z" fill="#fff"/><circle cx="49" cy="60" r="4" fill="#2a1a3e"/><circle cx="71" cy="60" r="4" fill="#2a1a3e"/><path d="M56 69h8l-4 5zM60 74q-5 6-9 2M60 74q5 6 9 2M28 66l14 3M28 76l14-2M92 66l-14 3M92 76l-14-2" fill="#2a1a3e" stroke="#2a1a3e" stroke-width="2" stroke-linecap="round"/>`,
+two:`<circle cx="60" cy="60" r="58" fill="#ffd02e"/>${head(40,60,.72,'#1f5fe0',0)}${head(80,60,.72,'#8c5be8',1)}`,
+three:`<circle cx="60" cy="60" r="58" fill="#8fd0ff"/>${head(30,58,.55,'#12a37f',1,'#2a1a3e')}${head(90,58,.55,'#1f5fe0',0)}${head(60,66,.62,'#e8372c',0,'#2a1a3e')}`,
+near:`<circle cx="60" cy="60" r="58" fill="#ffd02e"/>${head(40,58,.8,'#1f5fe0',0)}${kidpen(76,1.1)}<path d="M62 92q12 2 20-24" stroke="#ffd9b0" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+far:`<circle cx="60" cy="60" r="58" fill="#ffd02e"/>${head(30,66,.6,'#1f5fe0',0)}<path d="M48 92l16-10" stroke="#ffd9b0" stroke-width="7" stroke-linecap="round"/><path d="M68 74h14" stroke="#2a1a3e" stroke-width="3" stroke-dasharray="3 5"/><path d="M88 44h20v44H88z" fill="#8a4b26"/><circle cx="104" cy="68" r="2" fill="#ffd02e"/>`,
+compass:`<circle cx="120" cy="100" r="60" fill="#8fd0ff"/><path d="M120 48l12 52h-24z" fill="#e8372c"/><path d="M120 152l12-52h-24z" fill="#fff"/><circle cx="120" cy="100" r="6" fill="#2a1a3e"/><g font-family="Baloo 2,sans-serif" font-weight="800" font-size="19" fill="currentColor" text-anchor="middle"><text x="120" y="30">north</text><text x="120" y="184">south</text><text x="210" y="106">east</text><text x="29" y="106">west</text></g>`};
 const scene={
+u0:`<rect width="320" height="180" fill="#ffb08e"/><path d="M0 150h320v30H0z" fill="#f08a62"/>${head(84,92,1.1,'#1f5fe0',0)}${head(236,92,1.1,'#8c5be8',1)}<path d="M112 22h60q10 0 10 10v22q0 10-10 10h-42l-14 12 2-12h-6q-10 0-10-10V32q0-10 10-10Z" fill="#fff"/><text x="142" y="51" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="#2a1a3e">Hi!</text>`,
 u1:`<rect width="320" height="180" fill="#ff8a5c"/><rect y="146" width="320" height="34" fill="#d9603a"/><rect x="44" y="20" width="232" height="98" rx="6" fill="#8a4b26"/><rect x="53" y="29" width="214" height="80" fill="#1f5a4c"/><text x="160" y="66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="24" fill="#fff">May I come in?</text><path d="M84 84h110" stroke="#fff" stroke-width="3" opacity=".6"/><rect x="206" y="104" width="34" height="8" rx="2" fill="#fff"/><path d="M96 134h128v10H96zM106 144h9v34h-9zM205 144h9v34h-9z" fill="#5c2f17"/><path d="M120 120h48v14h-48z" fill="#1f5fe0"/><path d="M126 108h40v12h-40z" fill="#ffd02e"/><path d="M186 134v-24l5-10 5 10v24z" fill="#e8372c"/>`,
 u2:`<rect width="320" height="180" fill="#8fd0ff"/><path d="M0 150Q80 128 160 150T320 146V180H0Z" fill="#fff" opacity=".7"/><circle cx="160" cy="94" r="68" fill="#1f5fe0"/><path d="M118 42C142 30 168 40 160 58C146 60 150 78 134 82C118 84 104 66 118 42ZM140 98C160 92 178 106 170 124C160 134 158 152 148 156C138 140 132 116 140 98ZM184 52C206 52 222 74 226 92C214 104 198 96 190 84C176 76 174 60 184 52ZM200 116q16-2 14 12q-10 12-18 4z" fill="#7bd06a"/><path d="M160 26A68 68 0 0 1 160 162A90 90 0 0 0 160 26" fill="#123f9e" opacity=".25"/><path d="M40 62l58-24-20 48-12-18z" fill="#fff"/><path d="M98 38L66 68l2 18 8-12z" fill="#c9d9ec"/><path d="M254 40v84" stroke="#59301a" stroke-width="5"/><path d="M256 42h48v32h-48z" fill="#e8372c"/><circle cx="276" cy="58" r="9" fill="#fff"/><circle cx="279" cy="58" r="7.4" fill="#e8372c"/><path d="M285 58l8-2.6-5 6.8v-8.4l5 6.8z" fill="#fff"/>`,
 u3:`<rect width="320" height="180" fill="#8c5be8"/><path d="M0 180V118h34V88h38v40h30V70h44v52h36V94h40v34h32V78h36v40h30v62Z" fill="#6a3dc4"/><circle cx="262" cy="40" r="20" fill="#ffd02e"/><g transform="rotate(-14 150 90)"><path d="M128 84C90 70 62 92 34 78C52 104 48 118 30 128C70 136 104 122 134 112Z" fill="#e8372c"/><path d="M124 82h58q22 0 22 17t-22 17h-58z" fill="#1fb2a6"/><path d="M196 88l48-14 4 12-46 20z" fill="#1fb2a6"/><circle cx="250" cy="78" r="9" fill="#ffd9b0"/><circle cx="196" cy="70" r="24" fill="#ffd9b0"/><path d="M172 68C170 38 222 36 220 62C204 52 190 56 172 68Z" fill="#4a2413"/><path d="M182 64h36v14q-8 6-16 0q-8 6-18 0z" fill="#2a1a3e"/><circle cx="195" cy="71" r="4" fill="#fff"/><circle cx="211" cy="71" r="4" fill="#fff"/><path d="M196 85q8 5 14 0" stroke="#2a1a3e" stroke-width="3" fill="none"/><path d="M128 90l-34 2v12l34 2zM128 104l-30 12 5 10 32-10z" fill="#158278"/></g>`,
@@ -180,7 +211,7 @@ const idsOf=(u,k)=>'coy'.includes(k)?u[k].map((_,i)=>u.id+k+i):vocab(u).map(e=>u
 function build(uid,mode){
   const m=cur?last(cur):{};let ids;
   if(uid==='rev')ids=shuf(wrongs(cur)).slice(0,10);
-  else if(uid==='mix')ids=shuf(UNITS.flatMap(u=>[...pick(idsOf(u,'c'),4,m),...pick(idsOf(u,'v'),1,m)]));
+  else if(uid==='mix')ids=shuf(UNITS.filter(u=>u.id!=='u0').flatMap(u=>[...pick(idsOf(u,'c'),4,m),...pick(idsOf(u,'v'),1,m)]));
   else{const u=U[uid],nm=uid==='u1'?['u1n:'+(13+Math.floor(Math.random()*38))]:[];
     if(mode==='t')ids=shuf([...pick(idsOf(u,'c'),8-nm.length,m),...pick(idsOf(u,'w'),2,m),...nm]);
     else ids=[...pick(idsOf(u,'v'),2,m),...(canSay()?pick(idsOf(u,'l'),1,m):pick(idsOf(u,'w'),1,m)),...nm,...pick(idsOf(u,'c'),4-nm.length,m),...pick(idsOf(u,'o'),2,m),...pick(idsOf(u,'y'),1,m)]}
@@ -196,18 +227,28 @@ let S={v:'home',u:'u1',tab:'k',q:null,next:null,line:[],rename:0,del:0,add:0,mt:
 const starsOf=p=>`<span class="stars" role="img" aria-label="${nstar(p)} yıldız">${[1,2,3].map(i=>star(i<=nstar(p))).join('')}</span>`;
 const title=u=>u==='mix'?'Karışık deneme':u==='rev'?'Yanlışlarım':U[u]?.en||'';
 const wrap=(h,c='')=>`<main><div class="w ${c}">${h}</div></main>`;
+const row=([en,tr])=>`<button class="say" data-a="say" data-x="${esc(en)}">${spk}<span><b lang="en">${en}</b>${tr}</span></button>`;
+const done1=u=>new Set(resOf(cur).filter(r=>r.m==='l'&&r.u===u).map(r=>r.l));
+const parts=b=>b.split('|').map(x=>x.split(':'));
+const stepH=s=>`<p class="big1">${s.t}</p>${s.p?`<div class="pics">${s.p.map(([k,en,tr])=>k==='compass'?`<div class="map"><svg viewBox="0 0 240 200" role="img" aria-label="Pusula: yukarı north, aşağı south, sağ east, sol west">${pic[k]}</svg></div>`:`<button data-a="say" data-x="${esc(en)}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="cc"><circle cx="60" cy="60" r="58"/></clipPath></defs><g clip-path="url(#cc)">${pic[k]}</g></svg><b lang="en">${en}</b>${tr}</button>`).join('')}</div>`:''}
+${s.b?`<div class="bl">${parts(s.b).map(([en,tr,c])=>`<span class="c${c}"><b lang="en">${en}</b>${tr?`<small>${tr}</small>`:''}</span>`).join('')}</div><button class="sent" data-a="say" data-x="${esc(parts(s.b).map(x=>x[0]).join(' ').replace(' ?','?'))}">${spk}${s.tr}</button>`:''}
+${s.r?`<div class="tb">${s.r.map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`:''}${s.ex?`<div>${s.ex.map(row).join('')}</div>`:''}`;
 const V={
+les(){const T=S.ls,l=LESSONS[S.u][T.l],n=l.s.length,N=n+l.try.length,q=l.try[T.i-n],ok=q&&T.g===q[1],more=T.l+1<LESSONS[S.u].length;
+ if(T.i>=N)return wrap(`<div class="score">${face}<div><h1 tabindex="-1">Well done!</h1><p class="big1" style="margin:8px 0">“${l.h}” dersini bitirdin.</p></div></div><div class="act" style="justify-content:start">${more?`<button class="go" data-a="les" data-x="${T.l+1}">Sonraki ders: ${LESSONS[S.u][T.l+1].h}</button>`:`<button class="go" data-a="start" data-x="${S.u}" data-m="p">Alıştırma yap</button>`}<button data-a="unit" data-x="${S.u}">Derslere dön</button></div>`,'quiz');
+ return wrap(`<h1 tabindex="-1" style="font-size:clamp(26px,5vw,36px)">${l.h}</h1><div class="row" style="margin-top:14px"><div class="bar" role="img" aria-label="Adım ${T.i+1} / ${N}"><i style="width:${(T.i+1)/N*100}%"></i></div></div>
+ ${q?`<p class="mute" style="margin-top:20px;font-weight:700">Şimdi sen dene</p><div class="ask" style="margin-top:6px">${q[0]}</div><div class="opts">${T.o.map((o,j)=>`<button data-a="tr" data-x="${j}" ${ok||T.bad.includes(o)?'disabled':''} class="${ok&&o===q[1]?'ok':T.bad.includes(o)?'no':''}">${o}</button>`).join('')}</div>${T.g?`<div class="fb ${ok?'ok':'no'}" role="status"><strong>${ok?'Great! Doğru.':'Bu değil, tekrar dene.'}</strong><p>${ok?q[4]:'İpucu: '+q[4]}</p></div>`:''}`:stepH(l.s[T.i])}
+ <div class="act"><button data-a="lb">${T.i?'Geri':'Derslere dön'}</button>${!q||ok?`<button class="go" data-a="ln">${T.i===n-1?'Anladım, deneyelim':'Devam'}</button>`:''}</div>`,'quiz')},
 home(){const l=kids(),k=D.kids[cur],wr=k?wrongs(cur).length:0,b=k?best(cur,'mix'):-1;
  const form=`<form id="add"><input id="kidname" maxlength="20" autocomplete="off" aria-label="Çocuğun adı" placeholder="Adın ne?"><button class="go">${l.length?'Ekle':'Başla'}</button></form>`;
  return`<div class="hero"><div class="w"><div class="t"><h1 tabindex="-1">${k?`Hello ${esc(k.name)}! Bugün ne çalışalım?`:'Hello! Birlikte İngilizce çalışalım mı?'}</h1>
  ${l.length?`<div class="row" role="group" aria-label="Kim çalışıyor?">${l.map(x=>`<button class="kid" data-a="kid" data-x="${esc(x.id)}" aria-pressed="${x.id===cur}">${esc(x.name)}</button>`).join('')}${S.add?'':'<button data-a="addon">Çocuk ekle</button>'}</div>`:'<p>Adını yaz, yıldızlarını senin için saklayalım.</p>'}${!l.length||S.add?form:''}</div>${heroArt}</div></div>`+
- wrap(`<h2>Üniteler</h2><div class="units">${UNITS.map(u=>{const p=k?best(cur,u.id):-1;return`<button class="unit" data-a="unit" data-x="${u.id}"><svg viewBox="0 0 320 180" aria-hidden="true">${scene[u.id]}</svg><span><b lang="en">${u.en}</b><span class="mute">${u.tr}</span>${starsOf(p)}</span></button>`}).join('')}</div>
- <div class="more"><div><div><h3>Karışık deneme</h3><p>Dört üniteden 20 soru. ${b>=0?`En iyi sonucun: %${b}`:'Bütün üniteleri bitirince dene.'}</p></div><button class="go" data-a="start" data-x="mix" data-m="t">Denemeye başla</button></div>
+ wrap(`<h2>Üniteler</h2><div class="units">${UNITS.map(u=>{const p=k?best(cur,u.id):-1;return`<button class="unit${u.id==='u0'?' wide':''}" data-a="unit" data-x="${u.id}"><svg viewBox="0 0 320 180" aria-hidden="true">${scene[u.id]}</svg><span><b lang="en">${u.en}</b><span class="mute">${u.tr}</span>${u.id==='u0'?'<span>İngilizceye yeni başlıyorsan önce buradan geç.</span>':''}${starsOf(p)}</span></button>`}).join('')}</div>
+ <div class="more"><div><div><h3>Karışık deneme</h3><p>Classroom Rules’dan Free Time’a dört üniteden 20 soru. ${b>=0?`En iyi sonucun: %${b}`:'Bütün üniteleri bitirince dene.'}</p></div><button class="go" data-a="start" data-x="mix" data-m="t">Denemeye başla</button></div>
  <div><div><h3>Yanlışlarım</h3><p>${wr?`Tekrar etmen gereken ${wr} soru var. Doğru yapınca listeden çıkar.`:'Yanlış yaptığın sorular burada birikir. Şu an hiç yok.'}</p></div><button class="go" data-a="start" data-x="rev" data-m="p" ${wr?'':'disabled'}>Yanlışlarımı çöz</button></div></div>`)},
 unit(){const u=U[S.u],T=[['k','Konu'],['w','Kelimeler'],['e','Eşleştir']];
- const row=([en,tr])=>`<button class="say" data-a="say" data-x="${esc(en)}">${spk}<span><b lang="en">${en}</b>${tr}</span></button>`;
  let b='';
- if(S.tab==='k')b=`<div class="less">${u.lessons.map(l=>`<div class="les"><div><h3>${l.h}</h3><p>${l.p}</p><p class="tip">${l.tip}</p></div><div style="gap:0">${l.ex.map(row).join('')}</div></div>`).join('')}</div>`;
+ if(S.tab==='k'){const dn=done1(S.u),L=LESSONS[S.u],nx=L.findIndex((_,i)=>!dn.has(i));b=`<div class="llist">${L.map((l,i)=>`<button data-a="les" data-x="${i}" class="${dn.has(i)?'dn':i===nx?'now':''}"><i>${dn.has(i)?'✓':i+1}</i><span>${l.h}</span><em>${dn.has(i)?'Bitti':i===nx?(i?'Sıradaki':'Buradan başla'):''}</em></button>`).join('')}</div>`}
  if(S.tab==='w')b=u.groups.map(g=>`<h3>${g[0]}</h3><div class="words">${g[1].map(row).join('')}</div>`).join('')+(S.u==='u1'?`<h3>Sayılar</h3><div class="words">${[...Array(50)].map((_,i)=>row([num(i+1),i+1])).join('')}</div>`:'');
  if(S.tab==='e'){const t=S.mt;b=`<h3>İngilizcesiyle Türkçesini eşleştir</h3><div class="match">${['l','r'].map((s,j)=>`<div>${t[s].map(i=>`<button data-a="mt" data-x="${i}" data-s="${s}" ${t.hit.includes(i)?'class="hit" disabled':t.miss===s+i?'class="miss"':''} aria-pressed="${t.sel===s+i}">${t.p[i][j]}</button>`).join('')}</div>`).join('')}</div>${t.hit.length===t.p.length?'<div class="fb ok" style="max-width:640px"><strong>Well done! Hepsini buldun.</strong></div><div class="act"><button class="go" data-a="mtnew">Yeni kelimeler</button></div>':''}`}
  return wrap(`<h1 tabindex="-1" lang="en">${u.en}</h1><p class="mute">${u.tr}</p>
@@ -233,7 +274,7 @@ parent(){const l=kids(),k=D.kids[cur];if(!k||k.del)return wrap(`<h1 tabindex="-1
  return wrap(`<h1 tabindex="-1">Ebeveyn ekranı</h1><div class="tabs">${l.map(x=>`<button data-a="kid" data-x="${esc(x.id)}" aria-pressed="${x.id===cur}">${esc(x.name)}</button>`).join('')}</div>
  <h2>Üniteler</h2><p class="mute">Çubuk, çözdüğü farklı sorulardan son denemede kaçını bildiğini gösterir.</p>${UNITS.map(u=>{const a=Object.keys(m).filter(i=>i.startsWith(u.id)),ok=a.filter(i=>m[i]).length,p=a.length?Math.round(ok/a.length*100):0,b=best(cur,u.id);return`<div class="pu"><b lang="en">${u.en}</b><div class="bar"><i style="width:${p}%"></i></div><span>${a.length?`${ok} / ${a.length} doğru`:'Başlamadı'}${b>=0?`, en iyi test %${b}`:''}</span></div>`}).join('')}
  <section><h2>Zorlandığı sorular</h2>${wr.length?`<ul class="list">${wr.slice(-30).reverse().map(i=>{const q=getQ(i);return`<li><b>${esc(q.ear?'Dinleme: '+q.say:q.q)}</b><span>Doğrusu: <b lang="en">${esc(q.a)}</b></span><span class="mute" lang="en">${U[i.slice(0,2)].en}</span></li>`}).join('')}</ul>`:'<p>Şu an bekleyen yanlışı yok.</p>'}</section>
- <section><h2>Son çalışmalar</h2>${R.length?`<ul class="list">${R.slice(-15).reverse().map(r=>`<li><b>${title(r.u)}${U[r.u]?r.m==='t'?', test':', alıştırma':''}: ${r.y.length} / ${r.n}</b><span class="mute">${dt(r.at)}</span></li>`).join('')}</ul>`:'<p>Henüz çalışma yok.</p>'}</section>
+ <section><h2>Son çalışmalar</h2>${R.length?`<ul class="list">${R.slice(-15).reverse().map(r=>r.m==='l'?`<li><b>${title(r.u)}, ders: ${LESSONS[r.u]?.[r.l]?.h||''}</b><span class="mute">${dt(r.at)}</span></li>`:`<li><b>${title(r.u)}${U[r.u]?r.m==='t'?', test':', alıştırma':''}: ${r.y.length} / ${r.n}</b><span class="mute">${dt(r.at)}</span></li>`).join('')}</ul>`:'<p>Henüz çalışma yok.</p>'}</section>
  <section><h2>${esc(k.name)} için ayarlar</h2><div class="row" style="margin-top:14px">${S.rename?`<form id="ren" class="row"><input id="newname" maxlength="20" aria-label="Yeni ad" value="${esc(k.name)}"><button class="go">Kaydet</button></form>`:'<button data-a="ren">Adını değiştir</button>'}<button data-a="del">${S.del?'Evet, bütün sonuçlarıyla sil':'Sil'}</button>${S.del?'<button data-a="nodel">Vazgeç</button>':''}</div>
  <p class="mute" style="margin-top:18px">${sync==='ok'?'Sonuçlar hesabınıza kaydediliyor. Aynı hesapla açtığınız her cihazda görünür.':'Sonuçlar şu an yalnızca bu cihazda saklanıyor.'}</p></section>`)}
 };
@@ -246,6 +287,10 @@ const step=i=>{S.q.i=i;go('quiz');ear()};
 function check(g){const Q=S.q;Q.g[Q.i]=g;Q.ok[Q.i]=test(Q.qs[Q.i],g);draw();app.querySelector('[data-a=next]')?.focus({preventScroll:true});app.querySelector('.act')?.scrollIntoView({block:'nearest'})}
 function finish(){const Q=S.q;if(Q.end)return;Q.end=true;if(Q.m==='t')Q.ok=Q.qs.map((q,i)=>test(q,Q.g[i]));const id=rid(),f=v=>Q.qs.filter((_,i)=>!!Q.ok[i]===v).map(q=>q.id);put('res',id,{k:cur,u:Q.u,m:Q.m,at:Date.now(),n:Q.qs.length,y:f(true),x:f(false)});go('end')}
 const A={
+les(x){if(!cur)return go('name',{next:['les',+x]});go('les',{ls:{l:+x,i:0,g:null,bad:[],o:[]}})},
+lm(d){const T=S.ls,l=LESSONS[S.u][T.l],n=l.s.length;T.i+=d;T.g=null;T.bad=[];const q=l.try[T.i-n];T.o=q?shuf(q.slice(1,4)):[];if(T.i===n+l.try.length)put('res',rid(),{k:cur,u:S.u,m:'l',l:T.l,at:Date.now(),n:0,y:[],x:[]});go('les')},
+ln(){A.lm(1)},lb(){S.ls.i?A.lm(-1):A.unit(S.u)},
+tr(x){const T=S.ls,q=LESSONS[S.u][T.l].try[T.i-LESSONS[S.u][T.l].s.length];T.g=T.o[x];if(T.g!==q[1])T.bad.push(T.g);draw();app.querySelector(T.g===q[1]?'[data-a=ln]':'[data-a=tr]:not(:disabled)')?.focus({preventScroll:true});app.querySelector('.act').scrollIntoView({block:'nearest'})},
 home(){go('home')},parent(){go('parent')},unit(x){go('unit',{u:x,tab:'k'})},
 kid(x){cur=x;save();S.del=S.rename=0;draw()},addon(){S.add=1;draw();$('#kidname').focus()},
 tab(x){S.tab=x;if(x==='e')newMatch();draw();app.querySelector(`[data-a=tab][data-x=${x}]`)?.focus({preventScroll:true})},
@@ -263,7 +308,7 @@ del(){if(!S.del){S.del=1;return draw()}const k=cur;for(const i in D.res)if(D.res
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.x,b)});
 document.addEventListener('input',e=>{if(e.target.id==='typed')S.typed=e.target.value});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- if(f.id==='add'){const n=$('#kidname').value.trim();if(!n)return $('#kidname').focus();const id=rid();cur=id;put('kids',id,{id,name:n,at:Date.now()});const x=S.v==='name'&&S.next;x?start(...x):go('home')}
+ if(f.id==='add'){const n=$('#kidname').value.trim();if(!n)return $('#kidname').focus();const id=rid();cur=id;put('kids',id,{id,name:n,at:Date.now()});const x=S.v==='name'&&S.next;x?(x[0]==='les'?A.les(x[1]):start(...x)):go('home')}
  if(f.id==='ren'){const n=$('#newname').value.trim();if(n)put('kids',cur,{...D.kids[cur],name:n});S.rename=0;draw()}
  if(f.id==='type'){const v=$('#typed').value.trim();if(v)check(v)}});
 fixCur();
