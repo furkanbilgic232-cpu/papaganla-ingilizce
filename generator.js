@@ -183,4 +183,46 @@ unit('u4',()=>{
     [['Efe','he'],['Ela','she']].forEach(([n,p])=>['sevmez','sever'].forEach((t,j)=>c('read',n+':'+h.en+':'+j,`“${n} likes ${j?h.en:o1.en}, but ${p} doesn’t like ${j?o1.en:h.en}.” ${n} neyi ${t}?`,cap(h.tr),[o1,o2,o3].map(z=>cap(z.tr)),j?'likes = sever':'doesn’t like = sevmez')))});
   [['play','playing','plaing','playying','plaiing'],['read','reading','readding','reeding','readeing'],['draw','drawing','drawwing','draweing','draing'],['fly','flying','fliing','flyying','flieing'],['ride','riding','rideing','ridding','rideng'],['dance','dancing','danceing','danccing','danceng'],['take','taking','takeing','takking','takeng'],['make','making','makeing','makking','makeng'],['write','writing','writeing','writting','writeng'],['swim','swimming','swiming','swimeing','swimmeing'],['run','running','runing','runeing','runneing'],['skip','skipping','skiping','skipeing','skippeing']].forEach(([v,a,...d],i)=>{const w=i<4?'Doğrudan -ing eklenir.':i<9?'Sondaki e düşer, sonra -ing gelir.':'Son harf iki kez yazılır.';c('ing',v,`“${v} + ing” nasıl yazılır?`,a,d,w);y('ying',v,`“${v}” kelimesine -ing ekle ve yaz.`,[a],w)});
 });
+
+/* ---------- Boşluğa yaz: yalnızca yazma alıştırmasında çıkan sorular (f:1) ---------- */
+const f=(fam,key,q,all,w)=>{y(fam,key,q,all,w);bank[`${fam}:${key}`].f=1};
+const more=(id,fn)=>{bank=GEN[id];fn(Object.entries(bank))};
+const long={'am not':['’m not'],'isn’t':['is not'],'aren’t':['are not'],'can’t':['cannot','can not'],'don’t':['do not'],'doesn’t':['does not']};
+const alt=a=>[a,...long[a]||[]];
+/* çoktan seçmeli bir kalıbı yazma sorusuna çevirir; h: ipucu, all: kabul edilen cevaplar */
+const turn=(E,fam,h,all)=>{for(const[k,q]of E)if(q.fam===fam&&q.k==='c'){const key=k.slice(fam.length+1),A=all?all(q.a,key):alt(q.a);if(A)f('f'+fam,key,q.q.replace('Sıradaki sayı hangisi?','Sıradaki sayıyı yaz.')+(h?h(q.a,key):''),A,q.w)}};
+const shorts=E=>{for(const[k,q]of E)if(q.fam==='sh'){const m=/^(Yes|No), (\w+) (.+)\.$/.exec(q.a);f('fsh',k.slice(3),`${q.q.split('”')[0]}” “${m[1]}, ${m[2]} ____.”`,alt(m[3]),q.w)}};
+const thing=(en,tr,w)=>f('fthing',en,`“This is ${/^[aeiou]/.test(en)?'an':'a'} ____.” (${tr})`,[en,...({eraser:['rubber'],bike:['bicycle'],bin:['dustbin'],board:['blackboard','whiteboard'],'school bag':['schoolbag','bag'],'pencil case':['pencilcase'],ball:[]}[en]||[])],`${en} = ${tr}`);
+more('u0',E=>{
+  turn(E,'not');turn(E,'an',()=>' (a, an)');shorts(E);
+  const Q={What:'ne',Who:'kim',Where:'nerede','How old':'kaç yaşında',How:'nasıl'};turn(E,'qw',a=>` (${Q[a]})`);
+  for(const[en,tr]of[['book','kitap'],['pen','tükenmez kalem'],['ball','top'],['bag','çanta'],['cat','kedi'],['apple','elma'],['chair','sandalye']])for(const[n,t]of[['two','iki'],['three','üç'],['four','dört']])f('fpl',n+':'+en,`“${n} ____” (${t} ${tr})`,[en+'s'],'Birden fazlaysa kelimenin sonuna -s gelir.');
+  UNITS[0].groups.find(g=>g[0]==='Renkler')[1].forEach(([en,t])=>f('fcol',en,`“The ball is ____.” (${t})`,[en],`${en} = ${t}`));
+});
+more('u1',E=>{
+  turn(E,'may',null,()=>['Can','May','Could']);turn(E,'canu',null,()=>['Can','Could','Will','Would']);
+  turn(E,'next',null,(a,n)=>n<=30?[a,a.replace('-',' ')]:null);
+  UNITS[1].groups[0][1].filter(w=>w[0]!=='scissors').forEach(w=>thing(...w));
+  [['____ the window, please.','aç','Open'],['____ the door, please.','kapat','Close'],['____ the board, please.','sil','Clean'],['____ your hand.','kaldır','Raise'],['____ to me.','dinle','Listen'],['Stand ____.','ayağa kalk','up'],['Sit ____.','otur','down'],['Line ____.','sıraya gir','up'],['Come ____.','buraya gel','here'],['Turn ____ the lights.','ışıkları aç','on'],['Turn ____ the lights.','ışıkları kapat','off'],['May I come ____?','girebilir miyim','in'],['May I go ____?','çıkabilir miyim','out'],['Open the ____, please.','pencereyi aç','window'],['Clean the ____, please.','tahtayı sil','board']].forEach(([q,t,a])=>f('frule',q+t,`“${q}” (${t})`,a==='Close'?[a,'Shut']:a==='Raise'?[a,'Put up']:a==='board'?[a,'blackboard','whiteboard']:[a],'Doğru cümle: '+q.replace('____',a)));
+});
+more('u2',E=>{
+  const X={Türkiye:['Türkiye','Turkiye','Turkey'],'the USA':['the USA','USA','America'],England:['England','the UK','UK']};
+  turn(E,'nat',null,a=>/Azer|Egyp/.test(a)?null:[a]);turn(E,'cou',null,a=>X[a]||[a]);shorts(E);
+  const K=Object.fromEntries(UNITS[2].groups[2][1]);turn(E,'kita',a=>` (${K[a]})`);
+  const D={north:'kuzey',south:'güney',east:'doğu',west:'batı',middle:'orta'};turn(E,'city',a=>` (${D[a]})`,a=>a==='middle'?[a,'centre','center']:[a]);
+  ['you','he','she','they','Ali'].forEach(s=>{const b=/you|they/.test(s)?'are':'is';f('ffrom',s,`“Where ${b} ${s} ____?” (nereli)`,['from'],'Where … from? nereli olduğunu sorar.');f('fwhere',s,`“____ ${b} ${s} from?” (nereli)`,['Where'],'Yer sorarken where kullanırız.')});
+});
+more('u3',E=>{
+  turn(E,'fill');turn(E,'who',()=>' (kimin)');shorts(E);
+  turn(E,'poss',null,(a,k)=>/^(I|You):/.test(k)?[a]:null);
+  UNITS[3].groups[0][1].forEach(([en,tr])=>{const[v,...r]=en.split(' '),t=r.length?tr:tr;f('fverb',en,`“I can ____${r.length?' '+r.join(' '):''}.” (${t})`,v==='draw'?[v,'paint']:[v],`${en} = ${tr}`)});
+  UNITS[3].groups[2][1].forEach(w=>thing(...w));
+  [['tall','uzun boylu'],['short','kısa boylu'],['strong','güçlü'],['fast','hızlı'],['slow','yavaş'],['small','küçük']].forEach(([a,t])=>f('flook',a,`“He is ____.” (${t})`,a==='small'?[a,'little']:a==='fast'?[a,'quick']:[a],`${a} = ${t}`));
+});
+more('u4',E=>{
+  const G={reading:'okumak',watching:'izlemek',drawing:'çizmek',listening:'dinlemek',doing:'yapmak',taking:'çekmek',flying:'uçurmak',riding:'binmek',making:'yapmak',playing:'oynamak',skipping:'atlamak'};
+  turn(E,'gap',a=>` (${G[a]})`,(a,k)=>k.endsWith('a cake')?[a,'baking']:k.endsWith('puzzles')?[a,'making']:[a]);turn(E,'dont');shorts(E);
+  UNITS[4].groups.slice(0,2).flatMap(g=>g[1]).filter(w=>/ing (?!to )\w+$/.test(w[0])).forEach(([en,tr])=>{const n=en.split(' ').slice(1).join(' ');f('fnoun',en,`“I like ${en.split(' ')[0]} ____.” (${tr})`,n==='football'?[n,'soccer']:n==='pictures'?[n,'a picture']:n==='photos'?[n,'pictures','a photo']:n==='books'?[n,'a book']:n==='comics'?[n,'comic books']:[n],`${en} = ${tr}`)});
+  [['swimming','yüzmek'],['camping','kamp yapmak'],['dancing','dans etmek'],['singing','şarkı söylemek']].forEach(([a,t])=>['I like','I don’t like','Do you like'].forEach(b=>f('fhob',b+a,`“${b} ____${b[0]==='D'?'?':'.'}” (${t})`,[a],`like + eylem-ing: ${a}`)));
+});
 }

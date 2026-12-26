@@ -20,6 +20,6 @@ GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → A
 - `generator.js`: kalıplardan yeni sorular türeten üretici
 - `pet.js`: papağanın dükkânındaki eşyalar, fiyatları ve çizimleri
 
-Ünite testleri 15 sorudur. Her testte daha önce sorulmamış sorular öne alınır.
+Ünite testleri 15 sorudur. “Boşluğa yaz” alıştırması 10 sorudur ve bütün cevaplar yazılır. Her testte daha önce sorulmamış sorular öne alınır.
 
 Yeni soruları `content.js` içindeki listelerin **sonuna** ekleyin. Kayıtlı sonuçlar soruları sırasına göre tanıdığı için aradan soru silmeyin. `generator.js` içindeki var olan anahtarları da değiştirmeyin.
