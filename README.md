@@ -23,4 +23,12 @@ GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → A
 
 Ünite testleri 15 sorudur. “Boşluğa yaz” alıştırması 10 sorudur ve bütün cevaplar yazılır. “Cümle kur” alıştırmasında 10 cümle, fazladan iki kelimenin de bulunduğu parçalardan kurulur. Her testte daha önce sorulmamış sorular öne alınır.
 
+## Fen Bilimleri
+
+`fen/` klasörü aynı uygulamanın 4. sınıf Fen Bilimleri sürümüdür ve adresin sonuna `fen/` eklenerek açılır. Üniteleri: Yer Kabuğu ve Dünya’mızın Hareketleri, Besinlerimiz, Kuvvetin Etkileri, Maddenin Özellikleri. Kendi `content.js`, `lessons.js`, `generator.js` ve `pics.js` dosyaları vardır; papağanın dükkânını (`pet.js`) İngilizce ile ortak kullanır. Sonuçlar ve altınlar İngilizceden ayrı saklanır.
+
+Cümle kurmanın yerini “Doğru mu, yanlış mı?” ve resimli “Grupla” alıştırmaları alır.
+
+## Soru eklerken
+
 Yeni soruları `content.js` içindeki listelerin **sonuna** ekleyin. Kayıtlı sonuçlar soruları sırasına göre tanıdığı için aradan soru silmeyin. `generator.js` içindeki var olan anahtarları da değiştirmeyin.

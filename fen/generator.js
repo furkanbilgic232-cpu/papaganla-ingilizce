@@ -1,0 +1,92 @@
+/* Soru üretici. Var olan anahtarları değiştirmeyin: kayıtlı sonuçlar onları kullanır.
+   k: c çoktan seçmeli, y boşluğa yazma, d doğru-yanlış, b iki gruptan birine ayırma */
+const GEN={};
+{
+let bank;
+const c=(fam,key,q,a,d,w)=>{bank[`${fam}:${key}`]={k:'c',fam,q,a,d:[...new Set(d)].filter(x=>x!==a),w}};
+const y=(fam,key,q,all,w)=>{bank[`${fam}:${key}`]={k:'y',fam,q,a:all[0],all,w}};
+const d=(fam,key,q,ok,w)=>{bank[`${fam}:${key}`]={k:'d',fam,q,a:ok?'Doğru':'Yanlış',d:[ok?'Yanlış':'Doğru'],w}};
+const grp=(fam,x,o,a,w)=>{bank[`b${fam}:${x}`]={k:'b',fam:'b'+fam,q:'Bu hangi gruba girer?',item:x,o,a,w}};
+const ALT={Deri:['ten','cilt'],Gün:['bir gün','1 gün'],Yıl:['bir yıl','1 yıl'],Yağ:['yağlar'],Kayaç:['kayaçlar']};
+const unit=(id,f)=>{bank=GEN[id]={};f();
+  /* tek kelimelik kavramlar için: tanımdan kavramı yazma */
+  for(const[g,l]of UNITS.find(u=>u.id===id).groups)for(const[t,m]of l)if(!/\s/.test(t)&&!/^(Altın|Demir|Bakır|Su)$/.test(t))y('yterm',t,`${m}: ____`,[t,...ALT[t]||[]],`${t}: ${m}`)};
+/* her satır: [soru, doğru cevap]; yanlışlar öteki cevaplardan */
+const match=(fam,rows,q,why,opts)=>{const all=opts||[...new Set(rows.map(r=>r[1]))];rows.forEach(([x,a,w])=>c(fam,x,q(x),a,all,w||why(x,a)))};
+/* iki gruba ayırma: A özelliği taşır, B taşımaz */
+const split=(fam,A,B,o)=>{const g=o.g||[cap(o.ya),cap(o.yb)],son=o.p.endsWith('? ')?'':'.';
+  A.forEach(x=>grp(fam,x,g,g[0],`${x} ${o.a}.`));B.forEach(x=>grp(fam,x,g,g[1],`${x} ${o.b}.`));
+  A.forEach((x,i)=>{c(fam,'+'+x,o.qa,x,B,`${x} ${o.a}.`);d('d'+fam,x,`${x} ${o.a}.`,1,`${x} ${o.a}.`);d('d'+fam,'!'+x,`${x} ${o.b}.`,0,`${x} ${o.a}.`);y('y'+fam,x,`${x} ${o.p}____${son} (${o.ya}, ${o.yb})`,[o.ya],`${x} ${o.a}.`)});
+  B.forEach(x=>{c(fam,'-'+x,o.qb,x,A,`${x} ${o.b}.`);d('d'+fam,x,`${x} ${o.b}.`,1,`${x} ${o.b}.`);d('d'+fam,'!'+x,`${x} ${o.a}.`,0,`${x} ${o.b}.`);y('y'+fam,x,`${x} ${o.p}____${son} (${o.ya}, ${o.yb})`,[o.yb],`${x} ${o.b}.`)})};
+
+unit('u1',()=>{
+  match('maden',[['Elektrik kablosu','Bakır'],['Bilezik ve kolye','Altın'],['Çivi','Demir'],['Köprü ve araba','Demir'],['Mutfak tezgâhı','Mermer'],['Heykel','Mermer']],x=>`${x} yapımında en çok hangisi kullanılır?`,(x,a)=>`${x} için ${a.toLocaleLowerCase('tr')} kullanılır.`,['Bakır','Altın','Demir','Mermer','Kömür']);
+  [['Bakır','elektrik kablosu yapımında'],['Altın','takı yapımında'],['Demir','çivi, köprü ve araba yapımında'],['Mermer','tezgâh ve heykel yapımında'],['Kömür','yakıt olarak'],['Bor','temizlik ürünlerinde ve cam yapımında']].forEach(([m,u],i,l)=>{c('neis',m,`${m} en çok nerede kullanılır?`,cap(u),l.map(z=>cap(z[1])),`${m}, ${u} kullanılır.`);d('dneis',m,`${m}, ${u} kullanılır.`,1,`${m}, ${u} kullanılır.`)});
+  const M=['Altın','Gümüş','Demir','Bakır','Bor','Mermer','Kömür'],N=['Süt','Pamuk','Yün','Ekmek','Tahta','Deri'];
+  M.forEach(m=>{c('hmad','+'+m,'Hangisi bir madendir?',m,N,`${m} kayaçlardan çıkarılan bir madendir.`);d('dmad',m,`${m} bir madendir.`,1,`${m} kayaçlardan çıkarılır.`)});
+  N.forEach(m=>{c('hmad','-'+m,'Hangisi maden değildir?',m,M,`${m} kayaçlardan çıkarılmaz, bitki ya da hayvanlardan elde edilir.`);d('dmad',m,`${m} bir madendir.`,0,`${m} bitki ya da hayvanlardan elde edilir.`)});
+  M.forEach(m=>grp('mad',m,['Maden','Maden değil'],'Maden',`${m} kayaçlardan çıkarılan bir madendir.`));N.forEach(m=>grp('mad',m,['Maden','Maden değil'],'Maden değil',`${m} bitki ya da hayvanlardan elde edilir.`));
+  const F=['Dinozor kemiği','Deniz kabuğu','Balık iskeleti','Ağaç yaprağı','Ayak izi'],P=['Plastik şişe','Cam bardak','Demir çivi','Naylon poşet','Metal kaşık'];
+  F.forEach(x=>c('fos','+'+x,'Hangisi fosil olarak bulunabilir?',x,P,'Fosiller canlıların kalıntı ya da izleridir.'));P.forEach(x=>c('fos','-'+x,'Hangisi fosil olamaz?',x,F,`${x} bir canlı kalıntısı değildir.`));
+  F.forEach(x=>grp('fos',x,['Fosil olabilir','Fosil olamaz'],'Fosil olabilir','Fosiller canlıların kalıntı ya da izleridir.'));P.forEach(x=>grp('fos',x,['Fosil olabilir','Fosil olamaz'],'Fosil olamaz',`${x} bir canlı kalıntısı değildir.`));
+  const St=['Canlı ölür ve suyun dibine düşer','Üstü hızla çamur ve kumla örtülür','Milyonlarca yılda taşlaşır','Kayaçlar aşınır, fosil ortaya çıkar'];
+  St.slice(0,3).forEach((x,i)=>c('fsira',i,`Fosil oluşurken “${x}” adımından hemen sonra ne olur?`,St[i+1],[...St.filter((_,j)=>j!==i),'Canlı yeniden canlanır'],'Sıra: ölür, örtülür, taşlaşır, ortaya çıkar.'));c('fsira','ilk','Fosil oluşumunun ilk adımı hangisidir?',St[0],St,'Önce canlı ölür, sonra üstü örtülür.');
+  /* dönme mi dolanma mı */
+  const DN=['Gece ve gündüzün oluşması','1 günün oluşması','24 saatin geçmesi','Güneş’in doğup batıyor gibi görünmesi','Gün içinde gölgenin yer değiştirmesi'],DL=['1 yılın oluşması','365 gün 6 saatin geçmesi','Her yıl bir yaş büyümemiz','Dünya’nın yörüngesinde ilerlemesi'];
+  [[DN,'Dönme','Dolanma'],[DL,'Dolanma','Dönme']].forEach(([l,a,b])=>l.forEach(x=>{const w=a==='Dönme'?'Dünya’nın kendi etrafında dönmesinin sonucudur.':'Dünya’nın Güneş etrafında dolanmasıyla ilgilidir.';grp('dd',x,['Dönme','Dolanma'],a,w);c('dd',x,`${x} Dünya’nın hangi hareketiyle ilgilidir?`,a,[b,'Durması','Büyümesi'],w);d('ddd',x,`${x}, Dünya’nın ${a.toLocaleLowerCase('tr')} hareketiyle ilgilidir.`,1,w);d('ddd','!'+x,`${x}, Dünya’nın ${b.toLocaleLowerCase('tr')} hareketiyle ilgilidir.`,0,w);y('ydd',x,`${x} Dünya’nın ____ hareketiyle ilgilidir. (dönme, dolanma)`,[a.toLocaleLowerCase('tr')],w)}));
+  for(let n=2;n<=15;n++){c('tur',n,`Dünya ${n} günde kendi ekseni etrafında kaç tur atar?`,`${n} tur`,[n+1,n*2,n+7,24].filter(x=>x!==n).map(x=>x+' tur'),'Her gün 1 tur döner.');
+    if(n<=12){c('yas',n,`Ece ${n} yaşına yeni girdi. Doğduğundan beri Dünya, Güneş’in etrafında kaç kez dolandı?`,`${n} kez`,[n+1,n*2+1,n+12,365].map(x=>x+' kez'),'Her yıl 1 kez dolanır.')}
+    if(n<=10){c('saat',n,`${n} gün kaç saattir?`,`${n*24} saat`,[n*12,n*24+24,n*10,n*24-12].map(x=>x+' saat'),`1 gün 24 saattir. ${n} × 24 = ${n*24}`);y('ytur',n,`Dünya ${n} günde kendi etrafında ____ tur atar.`,[String(n)],'Her gün 1 tur döner.')}}
+  const T=[['Kaya',4],['Çakıl',3],['Kum',2]];for(const[a,x]of T)for(const[b,z]of T)if(a!==b)d('dtane',a+b,`${a}, ${b.toLocaleLowerCase('tr')} tanesinden daha ${x>z?'büyüktür':'küçüktür'}.`,1,'Büyükten küçüğe: kaya, çakıl, kum.'),d('dtane','!'+a+b,`${a}, ${b.toLocaleLowerCase('tr')} tanesinden daha ${x>z?'küçüktür':'büyüktür'}.`,0,'Büyükten küçüğe: kaya, çakıl, kum.');
+});
+
+unit('u2',()=>{
+  const B={Karbonhidrat:['Ekmek','Makarna','Pirinç','Patates','Bulgur','Bal'],Protein:['Kırmızı et','Balık','Tavuk','Yumurta','Peynir','Kuru fasulye','Mercimek','Nohut'],Yağ:['Tereyağı','Zeytinyağı','Ayçiçek yağı','Mısır yağı'],Vitamin:['Portakal','Havuç','Ispanak','Domates','Brokoli','Çilek','Limon','Marul']};
+  /* şüpheli eşleşmeler (ör. baklagildeki karbonhidrat) şık olarak kullanılmaz */
+  const bad={Karbonhidrat:['Kırmızı et','Balık','Tavuk','Yumurta','Tereyağı','Zeytinyağı','Ispanak','Marul','Limon'],Protein:['Zeytinyağı','Tereyağı','Portakal','Domates','Limon','Marul','Bal','Çilek'],Yağ:['Ekmek','Pirinç','Portakal','Domates','Marul','Patates','Bal','Çilek'],Vitamin:['Makarna','Ekmek','Pirinç','Bal','Bulgur']};
+  const G={Karbonhidrat:'enerji verir',Protein:'büyümemizi ve onarılmamızı sağlar',Yağ:'enerji verir ve soğuktan korur',Vitamin:'hastalıklara karşı korur'},K=Object.keys(B);
+  for(const k of K){const kl=k.toLocaleLowerCase('tr');B[k].forEach(x=>{
+    c('hangi',k+x,`Hangisi ${kl} bakımından zengindir?`,x,bad[k],`${x} ${kl} bakımından zengindir.`);
+    c('icerik',x,`${x} en çok hangi içerik bakımından zengindir?`,k,K.filter(z=>!(/fasulye|Mercimek|Nohut/.test(x)&&z==='Karbonhidrat')&&!(/Peynir|et$|Yumurta/.test(x)&&z==='Yağ')).concat(['Hiçbiri']),`${x} ${kl} bakımından zengindir. ${k} ${G[k]}.`);
+    d('dbes',x,`${x} ${kl} bakımından zengindir.`,1,`${k} ${G[k]}.`);y('ybes',x,`${x} en çok ____ içerir. (karbonhidrat, protein, yağ, vitamin)`,[kl],`${x} ${kl} bakımından zengindir.`)});
+    bad[k].forEach(x=>d('dbes',k+'!'+x,`${x} ${kl} bakımından zengindir.`,0,`${x} ${kl} bakımından zengin değildir.`));
+    c('gorev',k,`${k} vücudumuzda ne işe yarar?`,cap(G[k]),[...Object.values(G).map(cap).filter(z=>!(k==='Karbonhidrat'&&z.startsWith('Enerji verir ve'))&&!(k==='Yağ'&&z==='Enerji verir')),'Saçımızı boyar','Hiçbir işe yaramaz'],`${k} ${G[k]}.`)}
+  split('kaynak',['Süt','Yumurta','Bal','Peynir','Balık','Tereyağı','Kırmızı et'],['Elma','Pirinç','Nohut','Zeytinyağı','Ispanak','Ekmek','Havuç'],{qa:'Hangisi hayvansal besindir?',qb:'Hangisi bitkisel besindir?',a:'hayvansal bir besindir',b:'bitkisel bir besindir',p:'nasıl bir besindir? ',ya:'hayvansal',yb:'bitkisel'});
+  split('saglik',['Bol su içmek','Kahvaltı yapmak','Her gün meyve yemek','Hareket etmek','Sebzeleri yıkayıp yemek'],['Öğün atlamak','Çok fazla şeker yemek','Tarihi geçmiş besin yemek','Her gün cips yemek','Hiç hareket etmemek'],{qa:'Hangisi sağlıklı bir alışkanlıktır?',qb:'Hangisi sağlıksız bir alışkanlıktır?',a:'sağlığımıza yararlıdır',b:'sağlığımıza zararlıdır',p:'sağlığımıza ',ya:'yararlıdır',yb:'zararlıdır'});
+  match('sakla',[['Kuru üzüm','Kurutma'],['Kuru kayısı','Kurutma'],['Dondurulmuş bezelye','Dondurma'],['Buzluktaki et','Dondurma'],['Salamura zeytin','Tuzlama'],['Kavanozda domates konservesi','Konserve'],['Çilek reçeli','Reçel yapma']],x=>`${x} hangi yolla saklanmıştır?`,(x,a)=>`${x}: ${a.toLocaleLowerCase('tr')}.`);
+  match('organ',[['Sigara dumanı en çok','Akciğer','Duman nefesle akciğerlere gider.'],['Alkol en çok','Karaciğer','Alkol karaciğeri yorar ve hasta eder.']],x=>`${x} hangi organa zarar verir?`,()=>'',['Akciğer','Karaciğer','Saç','Tırnak','Dirsek']);
+  match('durum',[['Ali koşuya çıkacak, enerjiye ihtiyacı var.','Makarna','Makarna bolca karbonhidrat içerir, enerji verir.'],['Elif’in yarası iyileşiyor, onarıcı besin gerek.','Yumurta','Yumurta bolca protein içerir, onarır.'],['Mert sık hastalanıyor, vitamine ihtiyacı var.','Portakal','Portakal bolca vitamin içerir.']],x=>`${x} Öncelikle hangisini yemeli?`,()=>'',['Makarna','Yumurta','Portakal','Şekerleme','Cips']);
+  c('durum','Ece büyüyor','Ece büyüyor, yapıcı besin gerek. Öncelikle hangisini yemeli?','Tavuk',['Portakal','Şekerleme','Cips','Bal'],'Tavuk bolca protein içerir, büyütür.');
+});
+
+unit('u3',()=>{
+  const E=[['Duran topa vurmak','Harekete geçirme'],['Park hâlindeki oyuncak arabayı itmek','Harekete geçirme'],['Duran salıncağı itmek','Harekete geçirme'],['Kalecinin topu tutması','Durdurma'],['Düşen kitabı havada yakalamak','Durdurma'],['Giden bisikletin pedalını daha hızlı çevirmek','Hızlandırma'],['Kayan kızağı arkadan itmek','Hızlandırma'],['Yokuş aşağı inen bisiklette frene hafifçe basmak','Yavaşlatma'],['Koşarken karşıdan rüzgâr esmesi','Yavaşlatma'],['Gelen tenis topuna raketle vurmak','Yön değiştirme'],['Bisikletin gidonunu çevirmek','Yön değiştirme'],['Oyun hamurunu sıkmak','Şekil değiştirme'],['Kâğıdı buruşturmak','Şekil değiştirme'],['Teneke kutuyu ezmek','Şekil değiştirme'],['Lastiği çekip uzatmak','Şekil değiştirme']];
+  const near={'Durdurma':['Yavaşlatma'],'Yön değiştirme':['Harekete geçirme','Hızlandırma','Durdurma','Yavaşlatma'],'Hızlandırma':['Harekete geçirme'],'Harekete geçirme':['Hızlandırma'],'Yavaşlatma':['Durdurma']},all=['Harekete geçirme','Durdurma','Hızlandırma','Yavaşlatma','Yön değiştirme','Şekil değiştirme','Renk değiştirme','Koku değiştirme'];
+  E.forEach(([x,a])=>{const w=`Kuvvetin etkisi: ${a.toLocaleLowerCase('tr')}.`,D=all.filter(z=>!(near[a]||[]).includes(z)&&z!==a);c('etki',x,`${x}: Burada kuvvetin etkisi hangisidir?`,a,D,w)});
+  split('itcek',['Market arabasını sürmek','Kapı ziline basmak','Bebek arabasını sürmek','Topa ayakla vurmak','Klavyede tuşa basmak'],['Çekmeceyi açmak','Bavulu arkadan sürüklemek','Kovayı kuyudan çıkarmak','Halat yarışında ipi almak','Kızağı iple götürmek'],{qa:'Hangisinde itme kuvveti uygularız?',qb:'Hangisinde çekme kuvveti uygularız?',a:'için itme kuvveti uygularız',b:'için çekme kuvveti uygularız',p:'için hangi kuvveti uygularız? ',ya:'itme',yb:'çekme'});
+  split('esnek',['Sünger','Paket lastiği','Yay','Tenis topu'],['Oyun hamuru','Buruşan kâğıt','Kırılan bardak','Ezilen teneke kutu'],{qa:'Hangisi sıkılıp bırakılınca eski hâline döner?',qb:'Hangisi kuvvet kalkınca eski hâline dönmez?',a:'kuvvet kalkınca eski hâline döner',b:'kuvvet kalkınca eski hâline dönmez',p:'kuvvet kalkınca eski hâline ',ya:'döner',yb:'dönmez',g:['Eski hâline döner','Eski hâline dönmez']});
+  split('mik',['Demir çivi','Ataç','Toplu iğne','Demir anahtar','Çelik makas','Demir vida'],['Tahta kaşık','Cam bardak','Kâğıt','Yün ip','Bakır tel','Altın yüzük','Plastik şişe','Gümüş kolye','Alüminyum folyo','Silgi'],{qa:'Mıknatıs hangisini çeker?',qb:'Mıknatıs hangisini çekmez?',a:'mıknatısla çekilir',b:'mıknatısla çekilmez',p:'mıknatısla ',ya:'çekilir',yb:'çekilmez',g:['Mıknatısla çekilir','Mıknatısla çekilmez']});
+  for(const a of'NS')for(const b of'NS'){const r=a===b?'iter':'çeker',w=a===b?'Aynı kutuplar birbirini iter.':'Zıt kutuplar birbirini çeker.';c('kutup',a+b,`Bir mıknatısın ${a} kutbunu, ötekinin ${b} kutbuna yaklaştırdık. Ne olur?`,`Birbirlerini ${r==='iter'?'iterler':'çekerler'}`,['Birbirlerini iterler','Birbirlerini çekerler','Hiçbir şey olmaz','İkisi de erir'],w);d('dkut',a+b,`${a} kutbu ile ${b} kutbu birbirini ${r}.`,1,w);d('dkut','!'+a+b,`${a} kutbu ile ${b} kutbu birbirini ${r==='iter'?'çeker':'iter'}.`,0,w);y('ykut',a+b,`${a} kutbu ile ${b} kutbu birbirini ____. (iter, çeker)`,[r],w)}
+  [['iki mıknatıs birbirini çekti. Yaklaşan kutuplar','N ve S','Zıt kutuplar çeker.'],['iki mıknatıs birbirini itti. Yaklaşan kutuplar','N ve N','Aynı kutuplar iter.']].forEach(([x,a,w],i)=>c('kutup','ne'+i,`${cap(x)} hangisi olabilir?`,a,a==='N ve S'?['N ve N','S ve S','İkisi de tahta']:['N ve S','S ve N','İkisi de tahta'],w));
+  for(let n=2;n<=6;n++)c('parca',n,`Bir mıknatıs ${n} parçaya kırıldı. Kaç tane iki kutuplu mıknatıs olur?`,String(n),[1,n*2,n+1,0,n+3].map(String),'Her parça iki kutuplu bir mıknatıs olur.');
+  match('yer',[['Yön bulmak','Pusula'],['Hurda demirleri kaldırmak','Manyetik vinç'],['Müzik dinlemek','Hoparlör'],['Yere dökülen iğneleri toplamak','El mıknatısı']],x=>`${x} için mıknatıslı hangi araç kullanılır?`,(x,a)=>`${x}: ${a.toLocaleLowerCase('tr')}.`);
+});
+
+unit('u4',()=>{
+  split('yuz',['Tahta blok','Mantar tıpa','Plastik top','Buz','Kuru yaprak','Köpük parçası','Elma'],['Taş','Demir çivi','Madenî para','Demir anahtar','Metal kaşık','Cam bilye','Vida'],{qa:'Hangisi suda yüzer?',qb:'Hangisi suda batar?',a:'suda yüzer',b:'suda batar',p:'suda ',ya:'yüzer',yb:'batar',g:['Suda yüzer','Suda batar']});
+  split('em',['Sünger','Peçete','Havlu','Pamuk','Yün çorap','Tuvalet kâğıdı'],['Plastik şişe','Cam bardak','Naylon poşet','Yağmurluk','Lastik çizme','Metal kaşık'],{qa:'Hangisi suyu emer?',qb:'Hangisi suyu emmez?',a:'suyu emer',b:'suyu emmez',p:'suyu ',ya:'emer',yb:'emmez',g:['Suyu emer','Suyu emmez']});
+  split('mik',['Demir çivi','Ataç','Toplu iğne','Çelik makas','Demir vida'],['Tahta blok','Cam bilye','Plastik top','Bakır tel','Altın yüzük','Yün çorap'],{qa:'Hangisi mıknatısla çekilir?',qb:'Hangisi mıknatısla çekilmez?',a:'mıknatısla çekilir',b:'mıknatısla çekilmez',p:'mıknatısla ',ya:'çekilir',yb:'çekilmez',g:['Mıknatısla çekilir','Mıknatısla çekilmez']});
+  /* özellik çiftleri */
+  [['Sert','Yumuşak',['Taş','Tahta masa','Demir anahtar','Cam bardak'],['Pamuk','Yastık','Yün çorap','Sünger']],['Pürüzlü','Pürüzsüz',['Zımpara kâğıdı','Ağaç kabuğu','Ceviz kabuğu','Törpü'],['Ayna','Cam bardak','Cam bilye','Porselen tabak']],['Parlak','Mat',['Ayna','Altın yüzük','Alüminyum folyo','Yeni madenî para'],['Tebeşir','Kiremit','Karton kutu','Ağaç kabuğu']]].forEach(([a,b,A,B])=>{const ek={Sert:'serttir',Yumuşak:'yumuşaktır',Pürüzlü:'pürüzlüdür',Pürüzsüz:'pürüzsüzdür',Parlak:'parlaktır',Mat:'mattır'},l=z=>z.toLocaleLowerCase('tr');
+    split(a.slice(0,4),A,B,{qa:`Hangisi ${ek[a]}?`,qb:`Hangisi ${ek[b]}?`,a:ek[a],b:ek[b],p:'nasıldır? ',ya:l(a),yb:l(b)})});
+  [['Lastik','Esnek'],['Yay','Esnek'],['Cam bardak','Kırılgan'],['Porselen tabak','Kırılgan'],['Yumurta kabuğu','Kırılgan']].forEach(([x,a])=>{const l=a.toLocaleLowerCase('tr');c('oz',x,`${x} için hangi özellik doğrudur?`,a,a==='Esnek'?['Kırılgan','Suda erir','Madde değildir']:['Esnek','Yumuşak','Suyu emen'],`${x} ${a==='Esnek'?'esnektir':'kırılgandır'}.`);d('doz',x,`${x} ${a==='Esnek'?'esnektir':'kırılgandır'}.`,1,`${x} ${a==='Esnek'?'esnektir':'kırılgandır'}.`)});
+  match('duyu',[['Gökkuşağının renklerini','Göz'],['Çiçeğin kokusunu','Burun'],['Limonun ekşiliğini','Dil'],['Balın tatlılığını','Dil'],['Yastığın yumuşaklığını','Deri'],['Çayın sıcaklığını','Deri'],['Zilin sesini','Kulak'],['Yanan yemeğin kokusunu','Burun'],['Topun yuvarlak şeklini','Göz'],['Davulun gürültüsünü','Kulak']],x=>`${x} en iyi hangi organımızla anlarız?`,(x,a)=>`${x} ${a.toLocaleLowerCase('tr')} ile anlarız.`);
+  [['Gökkuşağının renklerini',['göz','gözümüz']],['Balın tadını',['dil','dilimiz']],['Yastığın yumuşaklığını',['deri','derimiz']],['Kuşun sesini',['kulak','kulağımız']],['Parfümün kokusunu',['burun','burnumuz']]].forEach(([x,a])=>y('yduyu',x,`${x} ____ ile anlarız. (duyu organı)`,a,`Duyu organı: ${a[0]}.`));
+  match('esya',[['Yağmurluk','Suyu emmeyen'],['Banyo havlusu','Suyu emen'],['Can simidi','Suda yüzen'],['Trambolin','Esnek'],['Yastık','Yumuşak'],['Çekiç başı','Sert']],x=>`${x} yapmak için nasıl bir madde seçeriz?`,(x,a)=>`${x} için ${a.toLocaleLowerCase('tr')} madde uygundur.`,['Suyu emen','Kırılgan','Esnek','Sert']);
+  /* aynı eşyaya uyabilecek ikinci şıkları çıkar */
+  const cut=(k,...z)=>{const q=bank['esya:'+k];q.d=q.d.filter(v=>!z.includes(v)).concat(k==='Yağmurluk'||k==='Can simidi'?['Ağır taş gibi']:['Mıknatısla çekilen'])};
+  cut('Yağmurluk','Esnek');cut('Can simidi','Esnek');cut('Banyo havlusu','Esnek');cut('Trambolin','Sert');cut('Yastık','Esnek','Suyu emen');cut('Çekiç başı');bank['esya:Çekiç başı'].d=['Kırılgan','Esnek','Suyu emen','Yumuşak'];bank['esya:Yastık'].d=['Kırılgan','Sert','Pürüzlü'];
+  [['Taş',1],['Su',1],['Hava',1],['Tahta',1],['Süt',1],['Işık',0],['Ses',0],['Gölge',0],['Gökkuşağı',0]].forEach(([x,ok],i,l)=>{d('dmadde',x,`${x} bir maddedir.`,ok,ok?`${x} yer kaplar ve kütlesi vardır.`:`${x} madde değildir, kütlesi yoktur.`);c('madde',x,ok?'Hangisi maddedir?':'Hangisi madde değildir?',x,l.filter(z=>z[1]!==ok).map(z=>z[0]),ok?`${x} yer kaplar ve kütlesi vardır.`:`${x} madde değildir.`)});
+});
+function cap(s){return s[0].toLocaleUpperCase('tr')+s.slice(1)}
+}
