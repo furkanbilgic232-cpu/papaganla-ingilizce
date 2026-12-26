@@ -225,4 +225,50 @@ more('u4',E=>{
   UNITS[4].groups.slice(0,2).flatMap(g=>g[1]).filter(w=>/ing (?!to )\w+$/.test(w[0])).forEach(([en,tr])=>{const n=en.split(' ').slice(1).join(' ');f('fnoun',en,`“I like ${en.split(' ')[0]} ____.” (${tr})`,n==='football'?[n,'soccer']:n==='pictures'?[n,'a picture']:n==='photos'?[n,'pictures','a photo']:n==='books'?[n,'a book']:n==='comics'?[n,'comic books']:[n],`${en} = ${tr}`)});
   [['swimming','yüzmek'],['camping','kamp yapmak'],['dancing','dans etmek'],['singing','şarkı söylemek']].forEach(([a,t])=>['I like','I don’t like','Do you like'].forEach(b=>f('fhob',b+a,`“${b} ____${b[0]==='D'?'?':'.'}” (${t})`,[a],`like + eylem-ing: ${a}`)));
 });
+
+/* ---------- Cümle kur: yalnızca cümle alıştırmasında çıkan sorular ---------- */
+const g=(fam,key,q,a,w,...alts)=>{o(fam,key,q,a,w);Object.assign(bank[`${fam}:${key}`],{f:1,alts})};
+const mi=t=>({a:'mı',ı:'mı',o:'mu',u:'mu',e:'mi',i:'mi',ö:'mü',ü:'mü'})[[...t].reverse().find(x=>'aıoueiöü'.includes(x))];
+const min=t=>{const m=mi(t);return m+'s'+m[1]+'n'},im=t=>{const v=mi(t)[1];return t+(/[aıoueiöü]$/.test(t)?'y':'')+v+'m'};
+more('u0',()=>{
+  for(const[en,m,s,h]of[['book','kitabım','kitabın','kitabı'],['ball','topum','topun','topu'],['bag','çantam','çantan','çantası'],['cat','kedim','kedin','kedisi'],['pencil','kurşun kalemim','kurşun kalemin','kurşun kalemi'],['ruler','cetvelim','cetvelin','cetveli'],['bike','bisikletim','bisikletin','bisikleti'],['kite','uçurtmam','uçurtman','uçurtması']]){
+    const w='have ve has “var” demektir. He, she, it ile has.';
+    g('ghave','I'+en,`Benim bir ${m} var.`,`I have a ${en}.`,w);g('ghave','You'+en,`Senin bir ${s} var.`,`You have a ${en}.`,w);g('ghave','He'+en,`Onun (erkek) bir ${h} var.`,`He has a ${en}.`,w);g('ghave','She'+en,`Onun (kız) bir ${h} var.`,`She has a ${en}.`,w);
+    g('gwhere',en,`Benim ${m} nerede?`,`Where is my ${en}?`,'Soru kelimesi where en başta, sonra is.')}
+  for(const[en,tr]of[['book','kitap'],['pencil','kurşun kalem'],['ruler','cetvel'],['chair','sandalye'],['door','kapı'],['cat','kedi'],['eraser','silgi'],['umbrella','şemsiye'],['apple','elma']]){const a=art(en);
+    g('gthis','t'+en,`Bu bir ${tr}.`,`This is ${a}.`,'Yakındaki şey için this.');g('gthis','f'+en,`Şu bir ${tr}.`,`That is ${a}.`,'Uzaktaki şey için that.');g('gthis','q'+en,`Bu bir ${tr} ${mi(tr)}?`,`Is this ${a}?`,'Soruda is başa geçer.')}
+  for(const[x,tr]of[['ball','top'],['bag','çanta'],['bike','bisiklet'],['door','kapı']])for(const[c,t]of UNITS[0].groups.find(z=>z[0]==='Renkler')[1])g('gcol',x+c,`${cap(tr)} ${t}.`,`The ${x} is ${c}.`,'Sıra: ne, is, renk.');
+  [['Kaç yaşındasın?','How old are you?'],['Nasılsın?','How are you?'],['O (kız) kim?','Who is she?'],['O (erkek) kim?','Who is he?'],['Ben on yaşındayım.','I am ten.']].forEach(([q,a],i)=>g('gask',i,q,a,i<4?'Soru kelimesi en başta durur.':'Sıra: kim, am, kaç yaşında.'));
+});
+more('u1',()=>{
+  [['Sessiz ol lütfen.','Be quiet please.'],['Beni dinle lütfen.','Listen to me please.'],['Sınıfta bağırma.','Don’t shout in the classroom.'],['Sınıfta koşma lütfen.','Don’t run in the classroom please.'],['Geç kalma.','Don’t be late.'],['Kitabını aç lütfen.','Open your book please.'],['Kitabını kapat lütfen.','Close your book please.'],['Elini kaldır lütfen.','Raise your hand please.'],['Buraya gel lütfen.','Come here please.'],['Ayağa kalk lütfen.','Stand up please.']].forEach(([q,a],i)=>g('grule',i,q,a,a[0]==='D'?'“Yapma” derken Don’t en başta.':'Komut eylemle başlar.'));
+  g('grule','on','Işıkları aç.','Turn on the lights.','Turn on = aç (ışık).','Turn the lights on.');g('grule','off','Işıkları kapat.','Turn off the lights.','Turn off = kapat (ışık).','Turn the lights off.');
+  [['Dışarı çıkabilir miyim?','May I go out?'],['İçeri girebilir miyim?','May I come in?'],['Kapıyı açabilir miyim?','May I open the door?'],['Pencereyi kapatabilir miyim?','May I close the window?'],['Silgini kullanabilir miyim?','Can I use your eraser?'],['Cetvelini kullanabilir miyim?','Can I use your ruler?'],['Makasını kullanabilir miyim?','Can I use your scissors?'],['Kurşun kalemini ödünç alabilir miyim?','Can I borrow your pencil?'],['Tükenmez kalemini ödünç alabilir miyim?','Can I borrow your pen?']].forEach(([q,a],i)=>g('gmay',i,q,a,'İzin isterken May I ya da Can I başta.'));
+  [['Bana yardım eder misin?','Can you help me?'],['Kapıyı açar mısın lütfen?','Can you open the door please?'],['Tahtayı siler misin lütfen?','Can you clean the board please?'],['Buraya gelir misin lütfen?','Can you come here please?']].forEach(([q,a],i)=>g('gcan',i,q,a,'Rica ederken Can you başta.'));
+});
+more('u2',()=>{
+  const N=[['Türk','Turkish'],['Alman','German'],['Fransız','French'],['İngiliz','English'],['İspanyol','Spanish'],['İtalyan','Italian'],['Rus','Russian'],['Japon','Japanese'],['Çinli','Chinese'],['Azerbaycanlı','Azerbaijani'],['Mısırlı','Egyptian'],['Amerikalı','American']];
+  N.forEach(([t,n],i)=>{const w='Milliyet söylerken from kullanmayız.';g('gnat','I'+n,`Ben ${im(t)}.`,`I am ${n}.`,w);g('gnat','S'+n,`O (kız) ${t}.`,`She is ${n}.`,w);g('gnat','T'+n,`Onlar ${t}.`,`They are ${n}.`,w);
+    g('gareyou',n,`Sen ${t} ${min(t)}?`,`Are you ${n}?`,'Soruda are başa geçer.');g('gnot',n,`Ben ${t} değilim.`,`I am not ${n}.`,'not, am’den sonra gelir.')});
+  [['Fransa Avrupa’da.','France is in Europe.'],['Almanya Avrupa’da.','Germany is in Europe.'],['İspanya Avrupa’da.','Spain is in Europe.'],['Japonya Asya’da.','Japan is in Asia.'],['Çin Asya’da.','China is in Asia.'],['Mısır Afrika’da.','Egypt is in Africa.'],['Türkiye nerede?','Where is Türkiye?'],['Mısır nerede?','Where is Egypt?']].forEach(([q,a],i)=>g('gkita',i,q,a,i<6?'“-de, -da” için in.':'Where is + yer adı.'));
+  [['O (kız) nereli?','Where is she from?'],['O (erkek) nereli?','Where is he from?'],['Onlar nereli?','Where are they from?'],['Sen nerelisin?','Where are you from?'],['Senin milliyetin ne?','What is your nationality?']].forEach(([q,a],i)=>g('gfrom',i,q,a,'Soru kelimesi en başta durur.'));
+});
+more('u3',()=>{
+  const V=[['run','koşabilir','koşama'],['jump','zıplayabilir','zıplayama'],['swim','yüzebilir','yüzeme'],['fly','uçabilir','uçama'],['climb','tırmanabilir','tırmanama'],['sing','şarkı söyleyebilir','şarkı söyleyeme'],['dance','dans edebilir','dans edeme']];
+  V.forEach(([v,c1],i)=>{const[x,,n]=V[(i+3)%7],w='but = ama, iki zıt şeyi bağlar.';g('gbut','I'+v,`Ben ${c1}im ama ${n}m.`,`I can ${v} but I can’t ${x}.`,w);g('gbut','S'+v,`O (kız) ${c1} ama ${n}z.`,`She can ${v} but she can’t ${x}.`,w);g('gbut','H'+v,`O (erkek) ${c1} ama ${n}z.`,`He can ${v} but he can’t ${x}.`,w);
+    g('gcanhe','S'+v,`O (kız) ${c1} mi?`,`Can she ${v}?`,'Soruda can başa geçer.');g('gcanhe','H'+v,`O (erkek) ${c1} mi?`,`Can he ${v}?`,'Soruda can başa geçer.')});
+  const L=[['tall','uzun boylu'],['short','kısa boylu'],['strong','güçlü'],['fast','hızlı'],['slow','yavaş']];
+  [[0,2],[1,3],[2,3],[0,4],[1,2],[0,3]].forEach(([a,b])=>[['He','erkek'],['She','kız']].forEach(([s,t])=>g('glook',s+a+b,`O (${t}) ${L[a][1]} ve ${L[b][1]}.`,`${s} is ${L[a][0]} and ${L[b][0]}.`,'and = ve',`${s} is ${L[b][0]} and ${L[a][0]}.`)));
+  [['He','erkek'],['She','kız']].forEach(([s,t])=>{g('ghas',s+'e',`Onun (${t}) mavi gözleri var.`,`${s} has blue eyes.`,'He, she ile has.');g('ghas',s+'g',`Onun (${t}) yeşil gözleri var.`,`${s} has green eyes.`,'He, she ile has.');g('ghas',s+'l',`Onun (${t}) uzun saçı var.`,`${s} has long hair.`,'He, she ile has.');g('ghas',s+'s',`Onun (${t}) kısa saçı var.`,`${s} has short hair.`,'He, she ile has.')});
+  for(const[x,t]of[['bag','çantan'],['ball','topun'],['hat','şapkan'],['umbrella','şemsiyen'],['bike','bisikletin'],['kite','uçurtman'],['book','kitabın'],['watch','kol saatin']])g('gyour',x,`Bu senin ${t} ${mi(t)}?`,`Is this your ${x}?`,'Soruda is başa geçer.');
+});
+more('u4',()=>{
+  const H=[['reading books','kitap okumayı'],['watching cartoons','çizgi film izlemeyi'],['drawing pictures','resim çizmeyi'],['listening to music','müzik dinlemeyi'],['taking photos','fotoğraf çekmeyi'],['playing chess','satranç oynamayı'],['playing football','futbol oynamayı'],['swimming','yüzmeyi'],['camping','kamp yapmayı'],['dancing','dans etmeyi'],['doing puzzles','yapboz yapmayı']];
+  H.forEach(([e,t],i)=>{const[e2,t2]=H[(i+4)%11];
+    g('gbut',e,`Ben ${t} severim ama ${t2} sevmem.`,`I like ${e} but I don’t like ${e2}.`,'but = ama');
+    g('glove',e,`Ben ${t} çok severim.`,`I love ${e}.`,'love = çok sevmek');
+    [['she','kız'],['he','erkek']].forEach(([s,k])=>g('gdoes',s+e,`O (${k}) ${t} sever mi?`,`Does ${s} like ${e}?`,'He ve she ile soru Does ile başlar.'));
+    g('gthey',e,`Onlar ${t} sever mi?`,`Do they like ${e}?`,'They ile soru Do ile başlar.');
+    g('gand',e,`O (kız) ${t} ve ${t2} sever.`,`She likes ${e} and ${e2}.`,'and = ve',`She likes ${e2} and ${e}.`)});
+});
 }

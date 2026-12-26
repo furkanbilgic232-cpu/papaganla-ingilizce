@@ -6,7 +6,7 @@
 
 ## Çalıştırma
 
-Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js` ve `pet.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
+Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js`, `pet.js` ve `pics.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
 
 ### Telefona ekleme
 
@@ -19,7 +19,8 @@ GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → A
 - `content.js`: kelimeler ve elle yazılmış sorular
 - `generator.js`: kalıplardan yeni sorular türeten üretici
 - `pet.js`: papağanın dükkânındaki eşyalar, fiyatları ve çizimleri
+- `pics.js`: kelime resimleri (Fluent Emoji ve Circle Flags, MIT lisanslı)
 
-Ünite testleri 15 sorudur. “Boşluğa yaz” alıştırması 10 sorudur ve bütün cevaplar yazılır. Her testte daha önce sorulmamış sorular öne alınır.
+Ünite testleri 15 sorudur. “Boşluğa yaz” alıştırması 10 sorudur ve bütün cevaplar yazılır. “Cümle kur” alıştırmasında 10 cümle, fazladan iki kelimenin de bulunduğu parçalardan kurulur. Her testte daha önce sorulmamış sorular öne alınır.
 
 Yeni soruları `content.js` içindeki listelerin **sonuna** ekleyin. Kayıtlı sonuçlar soruları sırasına göre tanıdığı için aradan soru silmeyin. `generator.js` içindeki var olan anahtarları da değiştirmeyin.
