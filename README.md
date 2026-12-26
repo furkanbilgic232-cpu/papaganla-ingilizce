@@ -8,6 +8,10 @@
 
 Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js` ve `pet.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
 
+### Telefona ekleme
+
+GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → Ana Ekrana Ekle** deyin. Çocuğun adını simgeden açtıktan sonra yazın: kayıtlar o simgenin içinde, yalnızca o telefonda saklanır.
+
 ## Dosyalar
 
 - `index.html`: ekranlar, çizimler ve uygulamanın çalışması
