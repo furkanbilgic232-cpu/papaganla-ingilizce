@@ -106,8 +106,9 @@ section{margin-top:34px}
 </style></head><body>
 <header class="top"><div class="w"><button class="brand" data-a="home">Papağanla İngilizce</button><button data-a="parent">Ebeveyn</button></div></header>
 <div id="app"><div class="hero"><div class="w"><div class="t"><h1>Hello! Bugün ne çalışalım?</h1></div></div></div></div>
-<script src="content.js?v=2"></script>
-<script src="lessons.js?v=2"></script>
+<script src="content.js?v=3"></script>
+<script src="lessons.js?v=3"></script>
+<script src="generator.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -191,33 +192,48 @@ function browserSay(t){if(!syn)return;syn.cancel();const u=new SpeechSynthesisUt
 function say(t){if(tts)tts.speak(t,{language:'en',rate:.85}).catch(e=>{if(e?.code==='not_granted'){tts=null;sayFx()}if(!['viewer_stopped','replaced','interrupted','aborted'].includes(e?.code)&&e?.code)browserSay(t)});else browserSay(t)}
 
 /* ---------- sorular ---------- */
-const ones='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),tens=['','','twenty','thirty','forty','fifty'];
-const num=n=>n<20?ones[n]:tens[n/10|0]+(n%10?'-'+ones[n%10]:'');
 const vocab=u=>u.groups.filter(g=>g[0]!=='Sevmek ve sevmemek').flatMap(g=>g[1].filter(w=>w[0]!==w[1]).map(w=>({w,g:g[1]})));
-/* kimlik: u1c3 çoktan seçmeli, u1o2 cümle, u1y1 yazma, u1v:board / u1w:board / u1l:board kelime, u1n:17 sayı */
+/* kimlik: u1c3 çoktan seçmeli, u1o2 cümle, u1y1 yazma, u1v:board / u1w:board / u1l:board kelime, u1n:17 sayı, u0g:be:She:happy üretilen soru (generator.js) */
 function getQ(id){
   const m=/^(u\d)([a-z])(?::(.+)|(\d+))$/.exec(id),u=m&&U[m[1]];if(!u)return null;
   const k=m[2],i=m[4];
   if(k==='c'){const q=u.c[i];return q&&{id,k:'c',q:q[0],a:q[1],o:q.slice(1,5),w:q[5]}}
   if(k==='o'){const q=u.o[i];return q&&{id,k:'o',q:q[0],a:q[1],w:q[2]}}
   if(k==='y'){const q=u.y[i];return q&&{id,k:'y',q:q[0],a:q[1][0],all:q[1],w:q[2]}}
-  if(k==='n'){const n=+m[3],o=shuf([n+1,n-1,n+10,n-10,n%10*10+(n/10|0),n>12&&n<16?(n-10)*10:n+2].filter((x,j,a)=>x>0&&x<=50&&x!==n&&a.indexOf(x)===j)).slice(0,3);return{id,k:'c',q:`“${num(n)}” hangi sayıdır?`,a:String(n),o:[n,...o].map(String),w:`${num(n)} = ${n}`,say:num(n)}}
+  if(k==='n'){const n=+m[3];return{id,k:'c',q:`“${num(n)}” hangi sayıdır?`,a:String(n),o:[n,...shuf(nearNums(n)).slice(0,3)].map(String),w:`${num(n)} = ${n}`,say:num(n)}}
+  if(k==='g'){const q=GEN[u.id]?.[m[3]];return q?{...q,id,o:q.k==='c'?[q.a,...shuf(q.d).slice(0,3)]:null}:null}
   const e=vocab(u).find(x=>x.w[0]===m[3]);if(!e)return null;
   const[en,tr]=e.w,s=k==='w'?0:1,o=shuf(e.g.filter(x=>x[0]!==en&&x[1]!==tr)).slice(0,3).map(x=>x[s]);
   return{id,k:'c',q:k==='v'?`“${en}” ne demek?`:k==='w'?`“${tr}” İngilizce nasıl söylenir?`:'Dinle. Duyduğun sözün anlamı hangisi?',a:e.w[s],o:[e.w[s],...o],w:`${en} = ${tr}`,say:k==='w'?'':en,ear:k==='l'}
 }
-function pick(ids,n,m){/* önce yanlışlar, sonra hiç görülmeyenler */const r=i=>m[i]===0?0:m[i]===undefined?1:2;return shuf(ids).sort((a,b)=>r(a)-r(b)).slice(0,n)}
 const idsOf=(u,k)=>'coy'.includes(k)?u[k].map((_,i)=>u.id+k+i):vocab(u).map(e=>u.id+k+':'+e.w[0]);
+/* her soru en son kaçıncı çalışmada soruldu */
+const seenAt=k=>{const s={};resOf(k).forEach((r,i)=>{for(const q of[...r.y||[],...r.x||[]])s[q]=i+1});return s};
+/* üretilen sorular konulara göre gruplu; her konudan en çok bir soru alınır */
+const fams=(u,k)=>{const f={};for(const i in GEN[u.id])if(GEN[u.id][i].k===k)(f[GEN[u.id][i].fam]??=[]).push(u.id+'g:'+i);return f};
+function maker(){
+  const seen=cur?seenAt(cur):{},ids=[],used=new Set();
+  const key=id=>{const v=/^u\d[vwl]:(.+)$/.exec(id);return v?'v:'+v[1]:getQ(id).q};
+  /* önce hiç sorulmayanlar, sonra en eski sorulanlar */
+  const fresh=l=>shuf(l).sort((a,b)=>(seen[a]||0)-(seen[b]||0));
+  const add=(l,n)=>{for(const id of l){if(n<=0)break;const k=key(id);if(used.has(k))continue;used.add(k);ids.push(id);n--}return n};
+  return{ids,add,take:(l,n)=>add(fresh(l),n),
+    gen(u,k,n){const f=fams(u,k);for(const x of shuf(Object.keys(f))){if(n<=0)break;n=add(fresh(f[x]),1)?n:n-1}}};
+}
 function build(uid,mode){
-  const m=cur?last(cur):{};let ids;
+  let ids;const M=maker();
   if(uid==='rev')ids=shuf(wrongs(cur)).slice(0,10);
-  else if(uid==='mix')ids=shuf(UNITS.filter(u=>u.id!=='u0').flatMap(u=>[...pick(idsOf(u,'c'),4,m),...pick(idsOf(u,'v'),1,m)]));
-  else{const u=U[uid],nm=uid==='u1'?['u1n:'+(13+Math.floor(Math.random()*38))]:[];
-    if(mode==='t')ids=shuf([...pick(idsOf(u,'c'),8-nm.length,m),...pick(idsOf(u,'w'),2,m),...nm]);
-    else ids=[...pick(idsOf(u,'v'),2,m),...(canSay()?pick(idsOf(u,'l'),1,m):pick(idsOf(u,'w'),1,m)),...nm,...pick(idsOf(u,'c'),4-nm.length,m),...pick(idsOf(u,'o'),2,m),...pick(idsOf(u,'y'),1,m)]}
+  else if(uid==='mix'){for(const u of UNITS.filter(u=>u.id!=='u0')){M.take(idsOf(u,'c'),1);M.gen(u,'c',3);M.take(idsOf(u,'v'),1)}ids=shuf(M.ids)}
+  else{const u=U[uid],ear=canSay()?'l':'w';
+    if(mode==='t'){/* 15 soru: 10 çoktan seçmeli, 1 dinleme, 2 cümle kurma, 2 yazma */
+      M.take(idsOf(u,'c'),3);M.gen(u,'c',5);M.take(idsOf(u,'w'),1);M.take(idsOf(u,'v'),1);M.take(idsOf(u,ear),1);
+      M.take(idsOf(u,'o'),1);M.gen(u,'o',1);M.take(idsOf(u,'y'),1);M.gen(u,'y',1);ids=shuf(M.ids)}
+    else{/* 10 soru: en çok 2 eski yanlış, gerisi yeni */
+      M.add(shuf(wrongs(cur).filter(i=>i.startsWith(uid)&&/^u\d(c|g)/.test(i)&&getQ(i).k==='c')),2);
+      M.gen(u,'c',4-M.ids.length);M.take(idsOf(u,'c'),1);M.take(idsOf(u,'v'),1);M.take(idsOf(u,ear),1);M.take(idsOf(u,'o'),1);M.gen(u,'o',1);M.gen(u,'y',1);ids=M.ids}}
   if(!canSay())ids=ids.map(i=>i.replace(/^(u\d)l:/,'$1v:'));
   const qs=ids.map(id=>{const q=getQ(id);if(q.k==='c')q.o=shuf(q.o);if(q.k==='o'){const b=q.a.replace(/[.?!,]/g,'').split(' ');do q.o=shuf(b);while(q.o.join()===b.join())}return q});
-  return{u:uid,m:mode,qs,i:0,g:qs.map(()=>null),ok:qs.map(()=>null),end:false}
+  return{u:uid,m:mode,qs,i:0,g:qs.map(()=>null),ok:qs.map(()=>null),ln:{},end:false}
 }
 const norm=s=>s.toLocaleLowerCase('en').replace(/ı|i̇/g,'i').replace(/[’'`´‘]/g,'’').replace(/[.?!,“”"]/g,'').replace(/\s+/g,' ').trim();
 const test=(q,g)=>g==null?false:q.k==='c'?g===q.a:q.k==='y'?q.all.some(a=>norm(a)===norm(g)||norm(a).replace(/’/g,'')===norm(g)):norm(g).replace(/ ?please ?/,' ').trim()===norm(q.a).replace(/ ?please ?/,' ').trim();
@@ -253,12 +269,12 @@ unit(){const u=U[S.u],T=[['k','Konu'],['w','Kelimeler'],['e','Eşleştir']];
  if(S.tab==='e'){const t=S.mt;b=`<h3>İngilizcesiyle Türkçesini eşleştir</h3><div class="match">${['l','r'].map((s,j)=>`<div>${t[s].map(i=>`<button data-a="mt" data-x="${i}" data-s="${s}" ${t.hit.includes(i)?'class="hit" disabled':t.miss===s+i?'class="miss"':''} aria-pressed="${t.sel===s+i}">${t.p[i][j]}</button>`).join('')}</div>`).join('')}</div>${t.hit.length===t.p.length?'<div class="fb ok" style="max-width:640px"><strong>Well done! Hepsini buldun.</strong></div><div class="act"><button class="go" data-a="mtnew">Yeni kelimeler</button></div>':''}`}
  return wrap(`<h1 tabindex="-1" lang="en">${u.en}</h1><p class="mute">${u.tr}</p>
  <div class="tabs">${T.map(t=>`<button data-a="tab" data-x="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div>${b}
- <div class="more" style="margin-top:44px"><div><div><h3>Alıştırma</h3><p>10 soru. Her sorudan sonra doğrusunu ve nedenini görürsün.</p></div><button class="go" data-a="start" data-x="${u.id}" data-m="p">Alıştırma yap</button></div><div><div><h3>Test</h3><p>10 soru. Sonuç en sonda çıkar, yıldızını buradan kazanırsın.</p></div><button class="go" data-a="start" data-x="${u.id}" data-m="t">Testi çöz</button></div></div>`)},
+ <div class="more" style="margin-top:44px"><div><div><h3>Alıştırma</h3><p>10 soru. Her sorudan sonra doğrusunu ve nedenini görürsün.</p></div><button class="go" data-a="start" data-x="${u.id}" data-m="p">Alıştırma yap</button></div><div><div><h3>Test</h3><p>15 soru, her seferinde farklı. Sonuç en sonda çıkar, yıldızını buradan kazanırsın.</p></div><button class="go" data-a="start" data-x="${u.id}" data-m="t">Testi çöz</button></div></div>`)},
 name(){return wrap(`<h1 tabindex="-1">Önce adını yaz</h1><p style="margin:12px 0 20px">Sonuçlarını senin için saklayalım.</p><form id="add" class="row"><input id="kidname" maxlength="20" autocomplete="off" aria-label="Çocuğun adı" placeholder="Adın ne?"><button class="go">Başla</button></form>`,'quiz')},
 quiz(){const Q=S.q,q=Q.qs[Q.i],g=Q.g[Q.i],P=Q.m==='p',done=P&&Q.ok[Q.i]!==null,L='ABCD';let b='';
  if(q.k==='c')b=`<div class="opts">${q.o.map((o,j)=>`<button data-a="ans" data-x="${j}" ${done?'disabled':''} aria-pressed="${g===o}" class="${done?(o===q.a?'ok':o===g?'no':''):''}"><span>${L[j]}</span>${esc(o)}</button>`).join('')}</div>`;
  if(q.k==='o')b=`<div class="line row" aria-label="Kurduğun cümle">${S.line.map((i,j)=>`<button data-a="un" data-x="${j}" ${done?'disabled':''}>${esc(q.o[i])}</button>`).join('')||'<span class="mute">Kelimelere sırayla dokun.</span>'}</div><div class="row">${q.o.map((w,i)=>S.line.includes(i)?'':`<button data-a="add" data-x="${i}">${esc(w)}</button>`).join('')}</div>`;
- if(q.k==='y')b=`<form id="type" class="row"><input id="typed" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Cevabın" value="${esc(g||S.typed||'')}" ${done?'disabled':''}>${done?'':'<button class="go">Kontrol et</button>'}</form>`;
+ if(q.k==='y')b=`<form id="type" class="row"><input id="typed" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Cevabın" value="${esc(g||S.typed||'')}" ${done?'disabled':''}>${P&&!done?'<button class="go">Kontrol et</button>':''}</form>`;
  return wrap(`<h2 class="mute" tabindex="-1" style="font-size:18px">${title(Q.u)}, soru ${Q.i+1} / ${Q.qs.length}</h2><div class="row" style="margin-top:8px"><div class="bar"><i style="width:${(Q.i+(done?1:0))/Q.qs.length*100}%"></i></div></div>
  <div class="ask">${q.k==='o'?'Cümleyi kur: ':''}${esc(q.q)}</div>${q.ear?`<button data-a="say" data-x="${esc(q.say)}" class="row" style="margin-bottom:16px"><span style="width:28px;color:var(--blue);display:flex">${spk}</span>Tekrar dinle</button>`:''}${b}
  ${done?`<div class="fb ${Q.ok[Q.i]?'ok':'no'}" role="status"><strong>${Q.ok[Q.i]?'Great! Doğru.':'Olmadı, bir daha bak.'}</strong>${Q.ok[Q.i]?'':`<p>Doğrusu: <b lang="en">${esc(q.a)}</b></p>`}<p>${esc(q.w)}</p></div>`:''}
@@ -283,7 +299,9 @@ const go=(v,o={})=>{Object.assign(S,{quit:0,fin:0,rename:0,del:0,add:0,line:[],t
 const newMatch=()=>{const p=shuf(vocab(U[S.u])).slice(0,5).map(e=>e.w);S.mt={p,l:shuf([0,1,2,3,4]),r:shuf([0,1,2,3,4]),hit:[],sel:'',miss:''}};
 function start(u,m){if(!cur)return go('name',{next:[u,m]});const q=build(u,m);if(!q.qs.length)return go('home');go('quiz',{q});ear()}
 const ear=()=>{const q=S.q.qs[S.q.i];if(q.ear)say(q.say)};
-const step=i=>{S.q.i=i;go('quiz');ear()};
+const step=i=>{S.q.i=i;go('quiz',{line:[...S.q.ln?.[i]||[]]});ear()};
+/* testte kurulan cümle sorular arasında gezerken saklanır */
+const keep=()=>{const Q=S.q,q=Q.qs[Q.i];if(Q.m==='t'){(Q.ln??={})[Q.i]=[...S.line];Q.g[Q.i]=S.line.length?S.line.map(i=>q.o[i]).join(' '):null;S.fin=0}draw()};
 function check(g){const Q=S.q;Q.g[Q.i]=g;Q.ok[Q.i]=test(Q.qs[Q.i],g);draw();app.querySelector('[data-a=next]')?.focus({preventScroll:true});app.querySelector('.act')?.scrollIntoView({block:'nearest'})}
 function finish(){const Q=S.q;if(Q.end)return;Q.end=true;if(Q.m==='t')Q.ok=Q.qs.map((q,i)=>test(q,Q.g[i]));const id=rid(),f=v=>Q.qs.filter((_,i)=>!!Q.ok[i]===v).map(q=>q.id);put('res',id,{k:cur,u:Q.u,m:Q.m,at:Date.now(),n:Q.qs.length,y:f(true),x:f(false)});go('end')}
 const A={
@@ -297,7 +315,7 @@ tab(x){S.tab=x;if(x==='e')newMatch();draw();app.querySelector(`[data-a=tab][data
 say(x){say(x)},start(x,b){start(x,b.dataset.m)},mtnew(){newMatch();draw()},
 mt(x,b){const t=S.mt,s=b.dataset.s,i=+x;t.miss='';if(s==='l')say(t.p[i][0]);if(!t.sel||t.sel[0]===s)t.sel=s+i;else{if(+t.sel.slice(1)===i)t.hit.push(i);else t.miss=s+i;t.sel=''}draw();app.querySelector(`[data-s=${s}][data-x="${i}"]:not(:disabled)`)?.focus({preventScroll:true})},
 ans(x){const Q=S.q,g=Q.qs[Q.i].o[x];if(Q.m==='p')check(g);else{Q.g[Q.i]=g;S.fin=0;draw();app.querySelector(`[data-a=ans][data-x="${x}"]`)?.focus({preventScroll:true})}},
-add(x){S.line.push(+x);draw()},un(x){S.line.splice(+x,1);draw()},
+add(x){S.line.push(+x);keep()},un(x){S.line.splice(+x,1);keep()},
 chk(){const q=S.q.qs[S.q.i];check(S.line.map(i=>q.o[i]).join(' '))},
 next(){const Q=S.q;Q.i+1<Q.qs.length?step(Q.i+1):finish()},prev(){step(S.q.i-1)},jump(x){step(+x)},
 fin(){if(S.q.g.includes(null)&&!S.fin){S.fin=1;draw()}else finish()},
@@ -306,11 +324,11 @@ ren(){S.rename=1;draw();$('#newname').focus()},nodel(){S.del=0;draw()},
 del(){if(!S.del){S.del=1;return draw()}const k=cur;for(const i in D.res)if(D.res[i].k===k){delete D.res[i];db?.doc('res/'+i).delete().catch(()=>{})}put('kids',k,{id:k,name:'',at:0,del:1});fixCur();save();go('parent')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.x,b)});
-document.addEventListener('input',e=>{if(e.target.id==='typed')S.typed=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='typed'){S.typed=e.target.value;const Q=S.q;if(Q.m==='t')Q.g[Q.i]=S.typed.trim()||null}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='add'){const n=$('#kidname').value.trim();if(!n)return $('#kidname').focus();const id=rid();cur=id;put('kids',id,{id,name:n,at:Date.now()});const x=S.v==='name'&&S.next;x?(x[0]==='les'?A.les(x[1]):start(...x)):go('home')}
  if(f.id==='ren'){const n=$('#newname').value.trim();if(n)put('kids',cur,{...D.kids[cur],name:n});S.rename=0;draw()}
- if(f.id==='type'){const v=$('#typed').value.trim();if(v)check(v)}});
+ if(f.id==='type'){const v=$('#typed').value.trim();if(S.q.m==='t')S.q.i+1<S.q.qs.length?A.next():A.fin();else if(v)check(v)}});
 fixCur();
 const boot=d=>{if(d&&d.v&&V[d.v]){S=d;fixCur()}draw();connect()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
