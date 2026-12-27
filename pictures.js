@@ -72,4 +72,5 @@ H.forEach((h,i)=>[0,1].forEach(g=>[0,1].forEach(no=>{const s=P(g),o=H[(i+5)%16];
 /* ---------- yönler: Yön Ustası'nın yanlışları buraya düşer ---------- */
 const DR={north:['yukarı','Kuzey Kutbu haritanın tepesindedir.'],south:['aşağı','South da Sıcak da S ile başlar: güney, haritanın altı.'],east:['sağa','Soldan sağa WE oku: önce West, sonra East.'],west:['sola','Soldan sağa WE oku: W, yani West solda.']};
 for(const d in DR)GEN.u2['dgo:'+d]={k:'c',fam:'dgo',q:`“Go ${d}!” Haritada hangi yöne gidersin?`,a:DR[d][0],d:Object.values(DR).map(x=>x[0]).filter(x=>x!==DR[d][0]),w:DR[d][1]};
+Object.assign(PIC,{LAND,C,CL,child:kid,box,art,place});
 }

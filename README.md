@@ -6,7 +6,7 @@
 
 ## Çalıştırma
 
-Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js`, `pet.js`, `pet-plus.js`, `parkour.js`, `flight.js`, `compass.js`, `pictures.js` ve `pics.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
+Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js`, `pet.js`, `pet-plus.js`, `parkour.js`, `flight.js`, `compass.js`, `puzzle.js`, `nations.js`, `questions-plus.js`, `pictures.js` ve `pics.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
 
 ### Telefona ekleme
 
@@ -23,6 +23,9 @@ GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → A
 - `parkour.js`: parkur oyunu
 - `flight.js`: bulut uçuşu oyunu
 - `compass.js`: Yön Ustası, yönleri öğreten harita oyunu
+- `nations.js`: Milletler bölümü, pasaport ve ülke soruları
+- `puzzle.js`: yapboz oyunu ve resimleri
+- `questions-plus.js`: ek soru kalıpları (bilmece, durum, kısa metin)
 - `pictures.js`: resimli sorular, çocuk ve ülke çizimleri
 - `pics.js`: kelime resimleri (Fluent Emoji ve Circle Flags, MIT lisanslı)
 
