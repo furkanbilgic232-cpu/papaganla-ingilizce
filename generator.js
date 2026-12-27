@@ -271,4 +271,90 @@ more('u4',()=>{
     g('gthey',e,`Onlar ${t} sever mi?`,`Do they like ${e}?`,'They ile soru Do ile başlar.');
     g('gand',e,`O (kız) ${t} ve ${t2} sever.`,`She likes ${e} and ${e2}.`,'and = ve',`She likes ${e2} and ${e}.`)});
 });
+
+/* ---------- Zor sorular (h:1): zor testte, her testin sonunda ve parkurun son sorularında çıkar ---------- */
+const z=(fam,key,q,a,d,w)=>{c(fam,key,q,a,d,w);bank[`${fam}:${key}`].h=1};
+const zy=(fam,key,q,all,w)=>{y(fam,key,q,all,w);bank[`${fam}:${key}`].h=1};
+/* harfleri değişmiş yazımlar; soru kelimenin Türkçesini verdiği için yalnızca biri doğrudur */
+const typos=w=>{const m=w.length>>1,sw=i=>w.slice(0,i)+w[i+1]+w[i]+w.slice(i+2);return[...new Set([sw(1),sw(w.length-2),w.slice(0,m)+w.slice(m+1),w.slice(0,m)+w[m]+w.slice(m),w.slice(0,-1)+w[w.length-1]+w[w.length-1]])].filter(x=>x!==w)};
+const jumble=w=>{const a=[...w],o=[];while(a.length){o.push(a.pop());if(a.length)o.push(a.shift())}let r=o.join('');return r===w?w.slice(1)+w[0]:r};
+const spell=(u,skip=[])=>UNITS[u].groups.flatMap(g=>g[1]).filter(([e,t])=>/^[A-Za-z]{4,}$/.test(e)&&!skip.includes(e)&&e!=='Türkiye').forEach(([e,t])=>{
+  z('zspell',e,`“${t}” kelimesinin doğru yazılışı hangisi?`,e,typos(e),`${e} = ${t}`);
+  if(e.length<10)zy('zjum',e,`Harfleri sırala, kelimeyi yaz: ${[...jumble(e.toLowerCase())].join(' - ')} (${t})`,[e],`${e} = ${t}`)});
+/* düz cümleyi soruya ya da olumsuza çevirme */
+const conv=(fam,key,en,to,a,d,w)=>z(fam,key,`“${en}” cümlesini ${to} çevir.`,a,d,w);
+const ART=art,R1=[['open the window'],['close the door'],['clean the board'],['open your book'],['sit down'],['stand up'],['come here'],['line up'],['close the window'],['raise your hand']];
+more('u0',()=>{
+  spell(0);
+  const AD=['happy','sad','tired','tall','short'],Q=SUB.filter(x=>x[0]!=='I');
+  SUB.forEach(([s,b],i)=>AD.forEach((a,j)=>{const ok=k=>{const[t,v]=SUB[(i+k)%SUB.length];return`${t} ${v} ${AD[(j+k)%5]}.`},wr=b==='are'?'is':'are';
+    z('zerr',s+a,'Hangi cümlede yanlış var?',`${s} ${wr} ${a}.`,[ok(2),ok(5),ok(8)],`Doğrusu: ${s} ${b} ${a}. ${beWhy[b]}`);
+    if(s!=='I'){const l=low(s),o=b==='is'?'are':'is';
+      conv('zask',s+a,`${s} ${b} ${a}.`,'soruya',`${Cap(b)} ${l} ${a}?`,[`${Cap(o)} ${l} ${a}?`,`${s} ${a} ${b}?`,`Do ${l} ${a}?`],`Soruda ${b} başa geçer.`);
+      conv('zneg',s+a,`${s} ${b} ${a}.`,'olumsuza',`${s} ${b}n’t ${a}.`,[`${s} don’t ${a}.`,`${s} ${o}n’t ${a}.`,`${s} not ${b} ${a}.`],`${b} + not = ${b}n’t`)}}));
+  const AN=[['cat','kedi'],['dog','köpek'],['bird','kuş'],['rabbit','tavşan']],CO=[['black','siyah'],['white','beyaz'],['orange','turuncu'],['yellow','sarı']];
+  [...girls,...boys].forEach((n,i)=>{const g=girls.includes(n),P=g?'She':'He',A=AN[i%4],C=CO[(i+1)%4],C2=CO[(i+2)%4],age=7+i%5,t=`“This is ${n}. ${P} is ${num(age)}. ${P} has ${ART(A[0])} and a ball. The ${A[0]} is ${C[0]} but the ball is ${C2[0]}.”\n`;
+    z('zread',n+1,t+`${n} kaç yaşında?`,String(age),[age+1,age-1,age+3].map(String),`${num(age)} = ${age}`);
+    z('zread',n+2,t+'Top ne renk?',C2[1],CO.map(x=>x[1]),`The ball is ${C2[0]}: ${C2[1]}. ${C[1][0].toLocaleUpperCase('tr')+C[1].slice(1)} olan hayvan.`);
+    z('zread',n+3,t+`${n} hangi hayvana sahip?`,A[1],AN.map(x=>x[1]),`has ${ART(A[0])} = bir ${A[1]} var`)});
+  [['A: Hello! ____ B: I’m fine, thanks.','How are you?',['How old are you?','Who are you?','Where are you?']],['A: How old is your cat? B: ____','It’s two.',['It’s black.','I’m ten.','She’s Ece.']],['A: Who is he? B: ____','He’s my dad.',['He’s tall.','It’s a pen.','She’s my mum.']],['A: ____ B: It’s an umbrella.','What is this?',['Who is this?','How is this?','Where is this?']],['A: Is she your friend? B: ____ She’s my friend.','Yes, she is.',['No, she isn’t.','Yes, I am.','Yes, he is.']],['A: Are they tired? B: ____ They’re happy.','No, they aren’t.',['Yes, they are.','No, he isn’t.','No, I’m not.']],['A: Where is my bag? B: ____','It’s on the chair.',['It’s blue.','It’s a bag.','I’m fine.']],['A: Good night! B: ____','Good night!',['Good morning!','I’m fine.','I’m ten.']]].forEach(([t,a,d],i)=>z('zdia',i,`Konuşmayı tamamla:\n${t.replace(' B:','\nB:')}`,a,d,'Sorunun ne sorduğuna bak: '+a));
+});
+more('u1',()=>{
+  spell(1);
+  for(let a=12;a<=50;a++)for(const b of[3,5,7,10])if(a-b>1&&(a+b)%2)z('zsub',a+'-'+b,`“${num(a)} − ${num(b)}” kaç eder?`,num(a-b),nearNums(a-b).map(num),`${a} − ${b} = ${a-b}, yani ${num(a-b)}.`);
+  for(const k of[2,3,4,5,10])for(let n=k===10?10:2;n+3*k<=50;n+=k===10?10:3){const r=n+3*k;z('zpat',n+'/'+k,`“${[n,n+k,n+2*k].map(num).join(', ')}, ____” Sıradaki sayı hangisi?`,num(r),[r+1,r-1,r+k,r-10,r-20,r+2].filter(x=>x>0&&x<=50&&x!==n+2*k).map(num),`Her seferinde ${k} artıyor: ${r} = ${num(r)}`)}
+  [['twelve',['twelv','tweleve','twelfe']],['fourteen',['forteen','fourten','fourtteen']],['fifteen',['fiveteen','fiften','fivteen']],['thirteen',['threeteen','thirten','thriteen']],['eighteen',['eightteen','eighten','eigteen']],['nineteen',['ninteen','nineten','ninetteen']],['twenty',['twenti','twelty','tweny']],['thirty',['threety','thirdy','thrity']],['forty',['fourty','forti','fortty']],['fifty',['fivety','fiffty','fivty']],['eight',['eigth','eihgt','eght']],['three',['tree','thre','threee']]].forEach(([w,d])=>z('znspell',w,`${(ones.indexOf(w)+1||tens.indexOf(w)*10+1)-1} sayısının doğru yazılışı hangisi?`,w,d,`Doğru yazılış: ${w}`));
+  for(let i=0;i<14;i++){const p=2+i%7,q=3+(i*3)%8,r=1+i%4;if(p===q)continue;const t=`“In my school bag, I have ${num(p)} pens, ${num(q)} pencils and ${num(r)} ruler${r>1?'s':''}.”\n`;
+    z('zbag',i+'a',t+'Kaç kurşun kalemi var?',String(q),[p,p+q,q+1,q+2].map(String),`pencil = kurşun kalem, ${num(q)} = ${q}`);
+    z('zbag',i+'b',t+'Kurşun ve tükenmez kalemlerin toplamı kaç?',num(p+q),[...nearNums(p+q),p+q+r].map(num),`${p} + ${q} = ${p+q}, yani ${num(p+q)}.`)}
+  [['Öğretmen konuşuyor, arkadaşın bağırıyor. Arkadaşına ne dersin?','Don’t shout, please.',['Turn on the lights.','Line up, please.','May I go out?']],['Kalemin yok, arkadaşından istiyorsun. Ne dersin?','Can I borrow your pen?',['Here you are.','Can you borrow my pen?','Clean the board.']],['Sınıfta oturmak için izin istiyorsun. Ne dersin?','May I sit down?',['Sit down!','Can you sit down?','Don’t sit down.']],['Arkadaşın bir soruyu çözemiyor. Senden yardım isterse ne der?','Can you help me?',['Can I help you?','May I come in?','Be quiet.']],['Öğretmen yoklama yapıyor ama sen duyamıyorsun. Arkadaşlarına ne dersin?','Be quiet, please.',['Stand up, please.','Open the window.','Goodbye.']],['Geç kaldın. Kapıyı çaldın, ne dersin?','I’m sorry I’m late. May I come in?',['I’m sorry I’m late. May I go out?','Here you are. Sit down.','Don’t be late!']],['Teneffüse çıkarken ışık açık kalmış. Ne dersin?','Turn off the lights, please.',['Turn on the lights, please.','Open the door, please.','Listen to me, please.']],['Arkadaşın çöpünü yere attı. Çöpünü nereye atmasını söylersin?','Put it in the bin, please.',['Put it on the desk, please.','Put it in the school bag, please.','Put it on the board, please.']]].forEach(([q,a,d],i)=>z('zsit',i,q,a,d,'Uygun cümle: '+a));
+  R1.forEach(([v],i)=>{const o=R1[(i+2)%R1.length][0],o2=R1[(i+4)%R1.length][0];
+    z('zerr',v,'Hangi cümlede yanlış var?',i%2?`No ${v}, please.`:`Can I to ${v}?`,[`Don’t ${o}, please.`,`Can I ${o2}?`,`Can you ${o}, please?`],i%2?`Doğrusu: Don’t ${v}, please.`:`Doğrusu: Can I ${v}?`);
+    conv('zneg',v,`${Cap(v)}.`,'olumsuza',`Don’t ${v}.`,[`Not ${v}.`,`No ${v}.`,`Can’t you ${v}.`],'“Yapma” derken Don’t ile başlarız.')});
+});
+more('u2',()=>{
+  spell(2);
+  const C=[['Germany','German','Berlin'],['France','French','Paris'],['England','English','London'],['Spain','Spanish','Madrid'],['Italy','Italian','Rome'],['Russia','Russian','Moscow'],['Japan','Japanese','Tokyo'],['China','Chinese','Beijing'],['Azerbaijan','Azerbaijani','Baku'],['Egypt','Egyptian','Cairo'],['Türkiye','Turkish','Ankara']],N=['Tom','Mia','Leo','Emma','Max','Lily'],n=C.length;
+  C.forEach(([k,m,b],i)=>{const o=[2,5,8].map(j=>C[(i+j)%n]);
+    z('zcap',k,`“I’m from ${b}. I’m ____.”`,m,[k,o[0][1],o[1][1]],`${b}, ${k} ülkesinin başkentidir. Milliyet: ${m}.`);
+    z('zcity',k,`“${b} is in ____.”`,k,[m,o[0][0],o[1][0]],`${b}, ${k} ülkesinin başkentidir.`);
+    z('zerr',k,'Hangi cümlede yanlış var?',i%2?`She is from ${m}.`:`He is ${k}.`,[`She is from ${o[0][0]}.`,`He is ${o[1][1]}.`,`They are from ${o[2][0]}.`],i%2?`from’dan sonra ülke gelir: from ${k}.`:`Milliyet gerekir: He is ${m}.`);
+    const[p,q,r]=[0,1,2].map(j=>N[(i+j)%6]),t=`“${p} is from ${C[i][2]}. ${q} is ${o[0][1]}. ${r} is from ${o[1][0]}.”\n`;
+    z('zwho',k+1,t+`Who is ${m}?`,p,[q,r,'Hiçbiri'],`${b}, ${k} ülkesindedir. ${p} is ${m}.`);
+    z('zwho',k+2,t+`Who is from ${o[0][0]}?`,q,[p,r,'Hiçbiri'],`${q} is ${o[0][1]}, yani ${o[0][0]} ülkesinden.`);
+    conv('zask',k,`She is ${m}.`,'soruya',`Is she ${m}?`,[`Are she ${m}?`,`She ${m} is?`,`Does she ${m}?`],'Soruda is başa geçer.');
+    conv('zneg',k,`They are from ${k}.`,'olumsuza',`They aren’t from ${k}.`,[`They isn’t from ${k}.`,`They don’t from ${k}.`,`They not are from ${k}.`],'are + not = aren’t')});
+  const D=['north','east','south','west'],T=['kuzey','doğu','güney','batı'];
+  D.forEach((d,i)=>[['Sağ tarafın',1],['Arkan',2],['Sol tarafın',3]].forEach(([y1,k])=>z('zturn',d+k,`Yüzünü “${d}” yönüne döndün. ${y1} hangi yöndür?`,D[(i+k)%4],D,`Önün ${T[i]}, sağın ${T[(i+1)%4]}, arkan ${T[(i+2)%4]}, solun ${T[(i+3)%4]}.`)));
+  [['Europe',['France','Spain','Italy'],['Japan','Egypt','China']],['Asia',['Japan','China','India'],['France','Egypt','Spain']],['Africa',['Egypt'],['Germany','Japan','Italy']]].forEach(([k,A,B])=>{if(A.length>2)B.forEach(x=>z('zcont',k+x,`Hangisi ${k} kıtasında değildir?`,x,A,`${x}, ${k} kıtasında değildir.`))});
+});
+more('u3',()=>{
+  spell(3);
+  const V=['run','jump','swim','fly','climb','sing','dance','draw','read','write'],n=V.length,TV=['koşmak','zıplamak','yüzmek','uçmak','tırmanmak','şarkı söylemek','dans etmek','çizmek','okumak','yazmak'],IT=['bag','ball','hat','umbrella','bike','kite','book','watch'];
+  V.forEach((v,i)=>{const w=k=>V[(i+k)%n],tv=k=>TV[(i+k)%n];
+    [['Mina','She'],['Zuzu','He']].forEach(([m,P])=>{const t=`“${m} can ${w(1)}, ${w(2)} and ${v}. ${P} can’t ${w(4)}, ${w(5)} or ${w(6)}.”\n`;
+      z('zcan',m+v+1,t+`${m} hangisini yapabilir?`,tv(0),[tv(4),tv(5),tv(6)],`can ${v}: ${tv(0)}`);z('zcan',m+v+2,t+`${m} hangisini yapamaz?`,tv(5),[tv(0),tv(1),tv(2)],`can’t ${w(5)}`)});
+    z('zerr',v,'Hangi cümlede yanlış var?',i%2?`He can ${v}s.`:`She cans ${v}.`,[`They can ${w(3)}.`,`He can’t ${w(5)}.`,`Can you ${w(7)}?`],'Can ve can’t hiç değişmez, sonrasındaki eylem de ek almaz.');
+    conv('zask',v,`She can ${v}.`,'soruya',`Can she ${v}?`,[`Does she can ${v}?`,`Can she ${v}s?`,`Is she can ${v}?`],'Soruda can başa geçer.');
+    conv('zneg',v,`They can ${v}.`,'olumsuza',`They can’t ${v}.`,[`They don’t can ${v}.`,`They aren’t ${v}.`,`They not can ${v}.`],'can + not = can’t')});
+  IT.forEach((x,i)=>{const b=boys[i%6],g=girls[(i+2)%6];
+    z('zown',b+x,`“This is ${b}’s ${x}.” = “This is ____ ${x}.”`,'his',['her','my','your','he'],`${b}’s = ${b} adlı erkeğin: his.`);z('zown',g+x,`“This is ${g}’s ${x}.” = “This is ____ ${x}.”`,'her',['his','my','your','she'],`${g}’s = ${g} adlı kızın: her.`);
+    const o=IT[(i+3)%8],t=`“${b} has ${art(x)}. ${g} has ${art(o)}.”\n`;z('zwhose',x,t+`Whose ${o} is this?`,`It’s her ${o}.`,[`It’s his ${o}.`,`It’s her ${x}.`,`It’s my ${x}.`],`${cap(o)} ${g} adlı kızın: her ${o}.`);
+    z('zword',x,`Bir eşyayı (${x}) gösterip “Bu kimin?” diye soruyorsun. Hangisi doğru?`,`Whose ${x} is this?`,[`Whose is ${x} this?`,`Who ${x} is this?`,`Whose this is ${x}?`],'Whose’dan hemen sonra eşya, sonra is this gelir.')});
+  [['It is big and slow. It can’t fly or jump. It has a very long nose.','fil',['kuş','tavşan','balık']],['It is small and fast. It can jump. It has long ears.','tavşan',['kaplumbağa','fil','balık']],['It can swim. It can’t walk or fly.','balık',['kuş','at','kedi']],['It is very tall. It has a long neck.','zürafa',['tavşan','kedi','ördek']],['It can climb trees. It likes bananas.','maymun',['balık','at','penguen']],['It is slow and small. It has a hard shell.','kaplumbağa',['at','tavşan','maymun']]].forEach(([t,a,d],i)=>z('zanim',i,`“${t}” Bu hangi hayvan?`,a,d,`Bilmecenin cevabı: ${a}.`));
+});
+more('u4',()=>{
+  spell(4);
+  const H=[['reading books','kitap okumayı'],['watching cartoons','çizgi film izlemeyi'],['drawing pictures','resim çizmeyi'],['listening to music','müzik dinlemeyi'],['taking photos','fotoğraf çekmeyi'],['playing chess','satranç oynamayı'],['playing football','futbol oynamayı'],['swimming','yüzmeyi'],['camping','kamp yapmayı'],['dancing','dans etmeyi'],['doing puzzles','yapboz yapmayı'],['flying a kite','uçurtma uçurmayı']],n=H.length;
+  H.forEach(([e,t],i)=>{const w=k=>H[(i+k)%n],E=['She like '+e+'.','He don’t like '+e+'.','I likes '+e+'.','They doesn’t like '+e+'.'],K=[`She likes ${e}.`,`He doesn’t like ${e}.`,`I like ${e}.`,`They don’t like ${e}.`];
+    [0,1,2,3].forEach(j=>z('zerr',e+j,'Hangi cümlede yanlış var?',E[j],[`I like ${w(2)[0]}.`,`He likes ${w(5)[0]}.`,`She doesn’t like ${w(7)[0]}.`,`They like ${w(3)[0]}.`],'Doğrusu: '+K[j]));
+    conv('zask',e,`She likes ${e}.`,'soruya',`Does she like ${e}?`,[`Do she like ${e}?`,`Does she likes ${e}?`,`Is she like ${e}?`],'Does başa gelir, likes yeniden like olur.');
+    conv('zask',e+'t',`They like ${e}.`,'soruya',`Do they like ${e}?`,[`Does they like ${e}?`,`Are they like ${e}?`,`They do like ${e}?`],'They ile soru Do ile başlar.');
+    conv('zneg',e,`He likes ${e}.`,'olumsuza',`He doesn’t like ${e}.`,[`He don’t like ${e}.`,`He doesn’t likes ${e}.`,`He isn’t like ${e}.`],'doesn’t gelince likes yeniden like olur.');
+    const a=w(1),b=w(4),q=`“Efe likes ${e} and ${a[0]}. Ela likes ${b[0]} but she doesn’t like ${a[0]}.”\n`;
+    z('ztwo',e+1,q+'Ela neyi sevmez?',cap(a[1]),[cap(t),cap(b[1]),cap(w(7)[1])],`doesn’t like ${a[0]} = ${a[1]} sevmez`);
+    z('ztwo',e+2,q+'Ela neyi sever?',cap(b[1]),[cap(t),cap(a[1]),cap(w(7)[1])],`likes ${b[0]} = ${b[1]} sever`);
+    z('ztwo',e+3,q+`Who likes ${a[0]}?`,'Efe',['Ela','Efe ve Ela','Hiçbiri'],`Efe sever, Ela sevmez (doesn’t like).`);
+    z('zans',e,`“Does Ela like ${e}?” “No, ____ She likes ${w(3)[0]}.”`,'she doesn’t.',['she isn’t.','she don’t.','he doesn’t.'],'Does ile sorulana doesn’t ile cevap verilir.')});
+});
 }

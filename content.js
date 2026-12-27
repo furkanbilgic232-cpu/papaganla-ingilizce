@@ -33,7 +33,21 @@ const UNITS = [
     ['Elindeki kalemi gösteriyorsun. Ne dersin?','This is a pen.','That is a pen.','They are a pen.','Where is a pen?','Yakındaki şey için this.'],
     ['“____ is this?” “It’s a ruler.”','What','Who','Where','How old','Eşyayı sorarken what, yani “ne”.'],
     ['“How old are you?” sorusunun cevabı hangisi?','I’m ten.','I’m fine.','I’m happy.','I’m Ali.','How old yaş sorar.'],
-    ['“How are you?” sorusunun cevabı hangisi?','I’m fine, thanks.','I’m ten.','I’m Ali.','It’s a book.','How are you? = Nasılsın?']
+    ['“How are you?” sorusunun cevabı hangisi?','I’m fine, thanks.','I’m ten.','I’m Ali.','It’s a book.','How are you? = Nasılsın?'],
+    ['“Tom and Mia ____ happy.”','are','is','am','has','İki kişi var, yani they: are.'],
+    ['“My cat ____ a red ball.”','has','have','is','are','My cat = it. It ile has kullanılır.'],
+    ['“Elif is my friend. ____ is nine.”','She','He','It','They','Elif bir kız: she.'],
+    ['“I have a dog. ____ is big.”','It','He','They','We','Hayvanlar için it.'],
+    ['“A: ____ is that boy? B: He is Efe.”','Who','What','Where','How old','Kişiyi sorarken who.'],
+    ['“A: Are you sad? B: No, I’m not. I’m ____.”','happy','sad','tall','ten','Üzgün değil, yani mutlu: happy.'],
+    ['Hangi cümlede yanlış var?','She are my friend.','He is my friend.','They are my friends.','I am your friend.','She ile is kullanılır.'],
+    ['Hangi cümlede yanlış var?','I have two cat.','I have a cat.','She has two cats.','We have three cats.','Birden fazlaysa -s gelir: two cats.'],
+    ['“red + yellow” karışınca hangi renk olur?','orange','green','purple','black','Kırmızı ile sarı karışınca turuncu olur.'],
+    ['“blue + yellow” karışınca hangi renk olur?','green','orange','purple','white','Mavi ile sarı karışınca yeşil olur.'],
+    ['“red + blue” karışınca hangi renk olur?','purple','green','orange','white','Kırmızı ile mavi karışınca mor olur.'],
+    ['“This is Can. He is ten. His cat is black.” Kedi ne renk?','siyah','beyaz','on','mavi','black = siyah'],
+    ['Birisi “Thank you” dedi. Bu ne zaman söylenir?','Teşekkür ederken','Uyumaya giderken','Yaş sorarken','Tanışırken','Thank you = teşekkür ederim'],
+    ['“Whose” hangi soruyu sorar?','kimin','nerede','nasıl','kaç yaşında','whose = kimin']
   ],
   o: [
     ['Ben mutluyum.','I am happy.','Sıra: kim, am, nasıl.'],
@@ -41,14 +55,23 @@ const UNITS = [
     ['Ben yorgun değilim.','I am not tired.','not, am’den sonra gelir.'],
     ['Bu ne?','What is this?','Soru kelimesi en başta.'],
     ['Biz kitap okuruz.','We read books.','Sıra: kim, eylem, neyi.'],
-    ['Onun (kız) bir kedisi var.','She has a cat.','She ile has.']
+    ['Onun (kız) bir kedisi var.','She has a cat.','She ile has.'],
+    ['Onlar benim arkadaşlarım.','They are my friends.','They ile are gelir.'],
+    ['Kedim siyah ve beyaz.','My cat is black and white.','My cat = it, bu yüzden is.'],
+    ['Annen nerede?','Where is your mum?','Soru kelimesi en başta.'],
+    ['Ben mutlu değilim ama üzgün de değilim.','I am not happy but I am not sad.','but = ama']
   ],
   y: [
     ['Boşluğu doldur: “I ____ happy.”',['am'],'I ile am.'],
     ['Boşluğu doldur: “They ____ tall.”',['are'],'They ile are.'],
     ['“biz” kelimesini İngilizce yaz.',['we'],'we = biz'],
     ['Boşluğu doldur: “She ____ a ball.” (topu var)',['has'],'She ile has.'],
-    ['“nerede” kelimesini İngilizce yaz.',['where'],'where = nerede']
+    ['“nerede” kelimesini İngilizce yaz.',['where'],'where = nerede'],
+    ['Boşluğu doldur: “My mum ____ tall.”',['is'],'My mum = she, bu yüzden is.'],
+    ['Boşluğu doldur: “We ____ a red car.” (var)',['have'],'We ile have.'],
+    ['“kim” kelimesini İngilizce yaz.',['who'],'who = kim'],
+    ['“mor” rengini İngilizce yaz.',['purple'],'purple = mor'],
+    ['Boşluğu doldur: “How ____ are you?” “I’m ten.”',['old'],'How old = kaç yaşında']
   ]
 },
 {
@@ -79,7 +102,21 @@ const UNITS = [
     ['Hangisi en büyük sayıdır?','forty','fourteen','thirteen','thirty','forty 40, thirty 30, fourteen 14, thirteen 13.'],
     ['“twenty-eight, twenty-nine, ____” Sıradaki sayı hangisi?','thirty','thirteen','twenty','forty','28, 29, 30: thirty.'],
     ['Öğretmen “Stand up” dedi. Ne yaparsın?','Ayağa kalkarım','Otururum','Tahtayı silerim','Kapıyı açarım','“Stand up” ayağa kalk, “sit down” otur demektir.'],
-    ['Hangisi “Stand up” komutunun tersidir?','Sit down','Come in','Line up','Turn on','Kalkmanın tersi oturmaktır: “Sit down.”']
+    ['Hangisi “Stand up” komutunun tersidir?','Sit down','Come in','Line up','Turn on','Kalkmanın tersi oturmaktır: “Sit down.”'],
+    ['Öğretmen “Don’t open the window.” dedi. Ne yaparsın?','Pencereyi kapalı bırakırım','Pencereyi açarım','Kapıyı açarım','Tahtayı silerim','Don’t open = açma.'],
+    ['“It’s cold.” (Hava soğuk.) Arkadaşına ne dersin?','Close the window, please.','Open the window, please.','Clean the board, please.','Line up, please.','Üşümemek için pencereyi kapatırız.'],
+    ['Film izleyeceksiniz, sınıf karanlık olmalı. Öğretmen ne der?','Turn off the lights.','Turn on the lights.','Open your books.','Raise your hand.','turn off = kapat'],
+    ['Hangi cümlede yanlış var?','Can I to open the door?','Can I open the door?','May I open the door?','Can you open the door?','Can I’dan sonra eylem doğrudan gelir, to gelmez.'],
+    ['Hangi cümlede yanlış var?','Not run in the classroom.','Don’t run in the classroom.','Don’t shout.','Be quiet, please.','Yasaklarken Don’t ile başlarız.'],
+    ['Hangisi en kibar cümledir?','Can you close the door, please?','Close the door!','Don’t close the door!','Door!','Can you …, please? kibar bir ricadır.'],
+    ['“scissors, ruler, eraser, ____” Listeye hangisi uyar?','pencil','happy','north','jump','Hepsi sınıf eşyası, pencil de öyle.'],
+    ['“fifty − ten” kaç eder?','forty','fourteen','sixty','thirty','50 − 10 = 40, yani forty.'],
+    ['“ten, twenty, thirty, ____” Sıradaki sayı hangisi?','forty','fourteen','fifty','thirteen','Onar onar sayıyoruz: 40.'],
+    ['Bir haftada kaç gün var?','seven','five','ten','twelve','Bir hafta 7 gündür: seven.'],
+    ['Bir düzine yumurta kaç tanedir?','twelve','ten','twenty','eleven','Bir düzine 12 tanedir: twelve.'],
+    ['“A: May I go out? B: ____”','Yes, you may.','Yes, I am.','No, it isn’t.','Here you are.','May I …? sorusuna “Yes, you may” denir.'],
+    ['“A: Can I borrow your pen? B: ____ Here you are.”','Of course.','I’m sorry.','Goodbye.','Sit down.','Of course = tabii ki. Kalemi verdiği için olumlu cevap.'],
+    ['“Line up” komutunu duyunca ne yaparsın?','Sıraya girerim','Otururum','Işığı kapatırım','Kitabımı açarım','Line up = sıraya gir']
   ],
   o: [
     ['Girebilir miyim?','May I come in?','İzin sorusu: May I + eylem.'],
@@ -87,14 +124,23 @@ const UNITS = [
     ['Bana yardım eder misin lütfen?','Can you help me please?','Rica: Can you + eylem.'],
     ['Sınıfta koşma.','Don’t run in the classroom.','Yer bilgisi sonda söylenir.'],
     ['Tahtayı sil lütfen.','Clean the board please.','Komut eylemle başlar.'],
-    ['Elini kaldır.','Raise your hand.','Komut eylemle başlar.']
+    ['Elini kaldır.','Raise your hand.','Komut eylemle başlar.'],
+    ['Pencereyi açma lütfen.','Don’t open the window please.','Don’t en başta durur.'],
+    ['Kalemini kullanabilir miyim lütfen?','Can I use your pen please?','Can I + eylem.'],
+    ['Kapıyı kapatır mısın lütfen?','Can you close the door please?','Can you + eylem.'],
+    ['Kitabını aç ve oku.','Open your book and read.','and iki komutu bağlar.']
   ],
   y: [
     ['17 sayısını İngilizce yaz.',['seventeen'],'seven + teen = seventeen'],
     ['40 sayısını İngilizce yaz.',['forty'],'Forty içinde u harfi yoktur.'],
     ['Boşluğu doldur: “____ I go out?” (izin iste)',['may','can'],'“May I …?” ya da “Can I …?” ikisi de olur.'],
     ['“silgi” kelimesini İngilizce yaz.',['eraser','rubber'],'eraser ya da rubber'],
-    ['Boşluğu doldur: “Be ____!” (Sessiz ol!)',['quiet'],'quiet = sessiz']
+    ['Boşluğu doldur: “Be ____!” (Sessiz ol!)',['quiet'],'quiet = sessiz'],
+    ['12 sayısını İngilizce yaz.',['twelve'],'12 = twelve'],
+    ['“makas” kelimesini İngilizce yaz.',['scissors'],'scissors = makas'],
+    ['Boşluğu doldur: “Turn ____ the lights. It’s dark.” (aç)',['on'],'turn on = aç'],
+    ['Boşluğu doldur: “____ shout in the classroom!” (bağırma)',['don’t','do not'],'“Yapma” derken Don’t.'],
+    ['Boşluğu doldur: “____ I sit here?” (izin iste)',['can','may','could'],'İzin isterken Can I ya da May I.']
   ]
 },
 {
@@ -128,7 +174,21 @@ const UNITS = [
     ['“north” kelimesinin tersi hangisi?','south','east','west','middle','Kuzeyin karşısı güneydir.'],
     ['Hangisi doğru yazılmıştır?','I’m from Italy.','I’m from Italian.','I from Italy.','I’m Italy.','I’m + from + ülke adı.'],
     ['“Hi! I’m Emily. I’m from London.” Emily’nin milliyeti ne olabilir?','English','Turkish','Italian','Chinese','London İngiltere’nin başkentidir, bu yüzden English en uygun cevaptır.'],
-    ['“This is Marco. He is from Italy. He is ten.” Marco nerelidir?','İtalyalı','İspanyalı','Fransalı','Almanyalı','“He is from Italy” İtalya’dan demektir. “He is ten” yaşını söyler.']
+    ['“This is Marco. He is from Italy. He is ten.” Marco nerelidir?','İtalyalı','İspanyalı','Fransalı','Almanyalı','“He is from Italy” İtalya’dan demektir. “He is ten” yaşını söyler.'],
+    ['“Berlin is in ____.”','Germany','France','Spain','Japan','Berlin, Almanya’nın başkentidir.'],
+    ['“Paris is in ____.”','France','England','Italy','Russia','Paris, Fransa’nın başkentidir.'],
+    ['“Tokyo is in ____.”','Japan','China','Egypt','Germany','Tokyo, Japonya’nın başkentidir.'],
+    ['“Rome is in ____.”','Italy','Spain','France','the USA','Roma, İtalya’nın başkentidir.'],
+    ['“Madrid is in ____.”','Spain','Italy','England','China','Madrid, İspanya’nın başkentidir.'],
+    ['“Cairo is in ____.”','Egypt','Türkiye','Russia','Azerbaijan','Kahire, Mısır’ın başkentidir.'],
+    ['“Baku is in ____.”','Azerbaijan','Russia','Japan','Germany','Bakü, Azerbaycan’ın başkentidir.'],
+    ['Piramitler hangi ülkededir?','Egypt','Spain','England','Japan','Gize Piramitleri Mısır’dadır: Egypt.'],
+    ['Eyfel Kulesi hangi ülkededir?','France','Italy','Germany','the USA','Eyfel Kulesi Paris’te, Fransa’dadır.'],
+    ['Pizza Kulesi hangi ülkededir?','Italy','France','Russia','China','Pisa Kulesi İtalya’dadır.'],
+    ['Hangi cümlede yanlış var?','She is from French.','She is French.','She is from France.','He is from Spain.','from’dan sonra ülke gelir: France.'],
+    ['Hangi cümlede yanlış var?','Where you are from?','Where are you from?','Where is he from?','Where is she from?','Soruda are, you’dan önce gelir.'],
+    ['“Sakura is Japanese. Li is Chinese. Omar is Egyptian.” Kim Afrika’dan geliyor?','Omar','Sakura','Li','Hiçbiri','Mısır Afrika’dadır, Omar Mısırlı.'],
+    ['“They aren’t Italian. They’re from Madrid.” Milliyetleri ne olabilir?','Spanish','Italian','French','English','Madrid İspanya’dadır: Spanish.']
   ],
   o: [
     ['Nerelisin?','Where are you from?','Soru kelimesi başta, from sonda.'],
@@ -136,14 +196,23 @@ const UNITS = [
     ['O (kız) Japon mu?','Is she Japanese?','Soruda is başa geçer.'],
     ['Ankara nerede?','Where is Ankara?','Where is + yer adı.'],
     ['İzmir Türkiye’nin batısında.','İzmir is in the west of Türkiye.','in the + yön + of + ülke.'],
-    ['Milliyetin ne?','What is your nationality?','your = senin']
+    ['Milliyetin ne?','What is your nationality?','your = senin'],
+    ['Onlar İtalya’dan değil.','They are not from Italy.','not, are’dan sonra gelir.'],
+    ['O (erkek) İngiltere’den mi?','Is he from England?','Soruda is başa geçer.'],
+    ['Trabzon Türkiye’nin kuzeyinde.','Trabzon is in the north of Türkiye.','in the + yön + of + ülke.'],
+    ['Ben Türküm ve on yaşındayım.','I am Turkish and I am ten.','İki cümleyi and bağlar.']
   ],
   y: [
     ['“I’m from Türkiye. I’m ____.”',['turkish'],'Türkiye → Turkish'],
     ['“He’s French. He’s from ____.”',['france'],'French → France'],
     ['Boşluğu doldur: “Where are you ____?”',['from'],'Where are you from? = Nerelisin?'],
     ['“güney” kelimesini İngilizce yaz.',['south'],'south = güney'],
-    ['“Avrupa” kelimesini İngilizce yaz.',['europe'],'Europe = Avrupa']
+    ['“Avrupa” kelimesini İngilizce yaz.',['europe'],'Europe = Avrupa'],
+    ['“She’s from Italy. She’s ____.”',['italian'],'Italy → Italian'],
+    ['“They’re German. They’re from ____.”',['germany'],'German → Germany'],
+    ['“Afrika” kelimesini İngilizce yaz.',['africa'],'Africa = Afrika'],
+    ['“doğu” kelimesini İngilizce yaz.',['east'],'east = doğu'],
+    ['Boşluğu doldur: “Where ____ they from?”',['are'],'They ile are.']
   ]
 },
 {
@@ -176,7 +245,21 @@ const UNITS = [
     ['“fast” kelimesinin tersi hangisi?','slow','small','tall','strong','Hızlının tersi yavaştır: slow.'],
     ['“Mina can fly and swim, but she can’t climb.” Mina neyi yapamaz?','Tırmanamaz','Uçamaz','Yüzemez','Koşamaz','“Can’t climb” tırmanamaz demektir.'],
     ['“Captain Kiki has blue eyes and long hair.” Kiki nasıldır?','Mavi gözlü, uzun saçlı','Mavi gözlü, kısa saçlı','Yeşil gözlü, uzun saçlı','Uzun boylu, güçlü','Blue eyes mavi gözler, long hair uzun saç demektir.'],
-    ['Arkadaşına yüzüp yüzemediğini nasıl sorarsın?','Can you swim?','Can I swim?','You can swim.','Whose swim is this?','Soruda can başa, ardından you gelir.']
+    ['Arkadaşına yüzüp yüzemediğini nasıl sorarsın?','Can you swim?','Can I swim?','You can swim.','Whose swim is this?','Soruda can başa, ardından you gelir.'],
+    ['“This is Ali’s kite.” Aynı anlama gelen hangisi?','This is his kite.','This is her kite.','This is my kite.','Whose kite is this?','Ali’s = Ali’nin. Ali erkek: his.'],
+    ['“This is Ece’s bag.” Aynı anlama gelen hangisi?','This is her bag.','This is his bag.','This is your bag.','Whose bag is this?','Ece’s = Ece’nin. Ece kız: her.'],
+    ['Hangi cümlede yanlış var?','She can swims.','She can swim.','He can’t swim.','Can they swim?','Can’den sonra eylem ek almaz.'],
+    ['Hangi cümlede yanlış var?','Whose is hat this?','Whose hat is this?','Is this your hat?','This is my hat.','Whose’dan hemen sonra eşya gelir.'],
+    ['“Penguins can ____ but they can’t ____.”','swim / fly','fly / swim','read / swim','fly / climb','Penguenler yüzer ama uçamaz.'],
+    ['“It is green. It can jump and swim.” Bu hangi hayvan olabilir?','kurbağa','kuş','at','kaplumbağa','Yeşil, zıplar ve yüzer: kurbağa.'],
+    ['“It can fly. It can speak. It is red and blue.” Bu ne olabilir?','papağan','balık','kedi','bisiklet','Uçan ve konuşan renkli hayvan: papağan.'],
+    ['Yağmur yağıyor. Neye ihtiyacın var?','an umbrella','a kite','a ball','a watch','umbrella = şemsiye'],
+    ['Saatin kaç olduğunu neye bakarak anlarsın?','a watch','a hat','a bag','a bike','watch = kol saati'],
+    ['“Zuzu isn’t fast.” Zuzu nasıldır?','slow','strong','tall','big','Hızlı değil, yani yavaş: slow.'],
+    ['“Mia is tall. Leo isn’t tall. He is ____.”','short','strong','fast','long','Uzun boylu değil: short.'],
+    ['“A: Is this Elif’s umbrella? B: No, it isn’t ____ umbrella.”','her','his','my','you','Elif kız: her.'],
+    ['“Can you ride a bike?” sorusuna hayır diyeceksin.','No, I can’t.','No, I’m not.','No, I don’t.','No, it isn’t.','Can ile sorulana can’t ile cevap verilir.'],
+    ['“Superman can fly. He is strong.” Superman için hangisi yanlıştır?','Uçamaz','Güçlüdür','Uçabilir','Erkektir','can fly = uçabilir']
   ],
   o: [
     ['Bisiklete binebilirim.','I can ride a bike.','can + yalın eylem.'],
@@ -184,14 +267,23 @@ const UNITS = [
     ['Yüzebilir misin?','Can you swim?','Soruda can başa geçer.'],
     ['O (kız) uçamaz.','She can’t fly.','can’t + yalın eylem.'],
     ['Bu onun (erkek) topu.','This is his ball.','his = onun (erkek)'],
-    ['Bu senin şapkan mı?','Is this your hat?','Soruda is başa geçer.']
+    ['Bu senin şapkan mı?','Is this your hat?','Soruda is başa geçer.'],
+    ['Balıklar uçamaz ama yüzebilir.','Fish can’t fly but they can swim.','but = ama'],
+    ['Bu senin bisikletin değil.','This is not your bike.','not, is’ten sonra gelir.'],
+    ['O (erkek) gitar çalabilir mi?','Can he play the guitar?','Soruda can başa geçer.'],
+    ['Onun (kız) uzun saçı ve mavi gözleri var.','She has long hair and blue eyes.','She ile has.']
   ],
   y: [
     ['Boşluğu doldur: “____ hat is this?” (kimin)',['whose'],'Whose = kimin'],
     ['Boşluğu doldur: “This is Can. He has a ball. It’s ____ ball.”',['his'],'Erkek için his.'],
     ['Boşluğu doldur: “This is Zeynep. She has a bag. It’s ____ bag.”',['her'],'Kız için her.'],
     ['“yüzmek” kelimesini İngilizce yaz.',['swim','to swim'],'swim = yüzmek'],
-    ['Boşluğu doldur: “Can you fly?” “No, I ____.”',['can’t','cannot','can not'],'Olumsuz cevap: No, I can’t.']
+    ['Boşluğu doldur: “Can you fly?” “No, I ____.”',['can’t','cannot','can not'],'Olumsuz cevap: No, I can’t.'],
+    ['Boşluğu doldur: “This is Mert’s hat. It’s ____ hat.”',['his'],'Mert erkek: his.'],
+    ['“fast” kelimesinin tersini İngilizce yaz.',['slow'],'fast / slow'],
+    ['“tırmanmak” kelimesini İngilizce yaz.',['climb','to climb'],'climb = tırmanmak'],
+    ['Boşluğu doldur: “A bird ____ fly.”',['can'],'Kuşlar uçabilir: can.'],
+    ['“şemsiye” kelimesini İngilizce yaz.',['umbrella'],'umbrella = şemsiye']
   ]
 },
 {
@@ -223,7 +315,21 @@ const UNITS = [
     ['“Efe likes swimming, but he doesn’t like camping.” Efe neyi sevmez?','Kamp yapmayı','Yüzmeyi','Resim çizmeyi','Satranç oynamayı','“Doesn’t like camping” kamp yapmayı sevmez demektir.'],
     ['“I love making a cake with my mum.” Bu çocuk ne yapmayı çok seviyor?','Pasta yapmayı','Fotoğraf çekmeyi','Yapboz yapmayı','İp atlamayı','“Making a cake” pasta yapmak demektir.'],
     ['“Does Ela like dancing?” “Yes, she ____.”','does','do','is','likes','Does ile sorulan soruya does ile cevap verilir.'],
-    ['“I like drawing, ____ I don’t like singing.”','but','from','whose','can','Zıt iki şeyi “but” bağlar.']
+    ['“I like drawing, ____ I don’t like singing.”','but','from','whose','can','Zıt iki şeyi “but” bağlar.'],
+    ['Hangi cümlede yanlış var?','He like playing chess.','He likes playing chess.','I like playing chess.','They like playing chess.','He ile likes kullanılır.'],
+    ['Hangi cümlede yanlış var?','She don’t like camping.','She doesn’t like camping.','I don’t like camping.','We don’t like camping.','She ile doesn’t gelir.'],
+    ['Hangi cümlede yanlış var?','Does he likes swimming?','Does he like swimming?','Do you like swimming?','He likes swimming.','Does varsa like ek almaz.'],
+    ['Tahta üzerinde piyon ve şahla oynanır. Hangisi?','playing chess','playing football','skipping rope','camping','Piyon ve şah satrançta vardır.'],
+    ['Fotoğraf makinen var. Hangi hobi sana uygun?','taking photos','doing puzzles','swimming','skipping rope','Fotoğraf makinesiyle fotoğraf çekilir.'],
+    ['Çadır ve uyku tulumu hangi etkinlik için gerekir?','camping','playing chess','watching cartoons','making a cake','Çadır kampta kullanılır.'],
+    ['Hangisi rüzgârlı havada daha kolay yapılır?','flying a kite','playing chess','reading books','doing puzzles','Uçurtma rüzgârla uçar.'],
+    ['Un, yumurta ve şeker aldın. Ne yapacaksın?','making a cake','taking photos','riding a bike','skipping rope','Bunlar pastanın malzemeleridir.'],
+    ['“Ada likes music. She doesn’t like sports.” Ada hangisini sever?','listening to music','playing football','playing volleyball','playing basketball','Müzik sever, spor sevmez.'],
+    ['“A: Do you like chess? B: No, I don’t. I like ____.”','puzzles','chess','no','don’t','Satrancı sevmiyor, başka bir şey söylemeli.'],
+    ['“I like reading books but my brother doesn’t.” Kardeşi neyi sevmez?','Kitap okumayı','Müzik dinlemeyi','Kamp yapmayı','Yüzmeyi','doesn’t = (okumayı) sevmez'],
+    ['“love” ile “like” arasındaki fark nedir?','love daha çok sevmek demektir','love sevmemek demektir','İkisi zıt anlamlıdır','like bir spordur','love = çok sevmek'],
+    ['“They ____ like doing puzzles.” (sevmezler)','don’t','doesn’t','isn’t','not','They ile don’t.'],
+    ['“Does your friend like camping?” Evet demek istiyorsun, arkadaşın kız.','Yes, she does.','Yes, she is.','Yes, I do.','Yes, she likes.','Does ile sorulana does ile cevap verilir.']
   ],
   o: [
     ['Satranç oynamayı severim.','I like playing chess.','like + eylem-ing.'],
@@ -231,14 +337,23 @@ const UNITS = [
     ['Yüzmeyi sever misin?','Do you like swimming?','Soru Do ile başlar.'],
     ['O (kız) kitap okumayı sever.','She likes reading books.','She ile likes.'],
     ['Ne yapmayı seversin?','What do you like doing?','What + do you like + doing.'],
-    ['O (erkek) futbol oynamayı sevmez.','He doesn’t like playing football.','He ile doesn’t like.']
+    ['O (erkek) futbol oynamayı sevmez.','He doesn’t like playing football.','He ile doesn’t like.'],
+    ['Arkadaşım yüzmeyi sever.','My friend likes swimming.','My friend tek kişi: likes.'],
+    ['O (kız) ne yapmayı sever?','What does she like doing?','What + does she like + doing.'],
+    ['Onlar kamp yapmayı sevmez.','They don’t like camping.','They ile don’t.'],
+    ['Boş zamanımda kitap okumayı severim.','I like reading books in my free time.','in my free time = boş zamanımda']
   ],
   y: [
     ['Boşluğu doldur: “She ____ swimming.” (sever)',['likes','loves'],'She ile like, s alır: likes.'],
     ['Boşluğu doldur: “____ you like chess?”',['do'],'You ile soru Do ile başlar.'],
     ['“swim” kelimesine -ing ekle ve yaz.',['swimming'],'M harfi ikizlenir: swimming.'],
     ['Boşluğu doldur: “I like ____ books.” (okumak)',['reading'],'like + reading'],
-    ['Boşluğu doldur: “Do you like camping?” “Yes, I ____.”',['do'],'Do ile soruldu, do ile cevaplanır.']
+    ['Boşluğu doldur: “Do you like camping?” “Yes, I ____.”',['do'],'Do ile soruldu, do ile cevaplanır.'],
+    ['Boşluğu doldur: “He ____ like camping.” (sevmez)',['doesn’t','does not'],'He ile doesn’t.'],
+    ['Boşluğu doldur: “____ she like dancing?”',['does'],'She ile soru Does ile başlar.'],
+    ['“satranç” kelimesini İngilizce yaz.',['chess'],'chess = satranç'],
+    ['“ride” kelimesine -ing ekle ve yaz.',['riding'],'Sondaki e düşer: riding.'],
+    ['Boşluğu doldur: “I like ____ to music.” (dinlemek)',['listening'],'listening to music = müzik dinlemek']
   ]
 }
 ];
