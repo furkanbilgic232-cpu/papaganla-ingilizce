@@ -97,5 +97,5 @@ function thing(c,o,gy){const x=o.x-o.w/2,y=gy-o.h;
   if(o.k===1){c.fillStyle='#8a4b26';rr(c,x,y,o.w,o.h,14);c.fillStyle='#f0c890';el(c,o.x+7,gy-o.h/2,11,13);c.strokeStyle='#8a4b26';c.lineWidth=2;c.beginPath();c.ellipse(o.x+7,gy-o.h/2,6,7,0,0,7);c.stroke()}
   if(o.k===2){c.fillStyle='#ffb300';c.fillRect(o.x-9,y+16,18,o.h-16);c.fillStyle='#ffd95a';c.fillRect(o.x-9,y+16,6,o.h-16);c.fillStyle='#ffe2b8';c.beginPath();c.moveTo(o.x-9,y+17);c.lineTo(o.x,y);c.lineTo(o.x+9,y+17);c.fill();c.fillStyle='#2a1a3e';c.beginPath();c.moveTo(o.x-3,y+6);c.lineTo(o.x,y);c.lineTo(o.x+3,y+6);c.fill();c.fillStyle='#ff7ac0';c.fillRect(o.x-9,gy-8,18,8)}
   if(o.k===3){c.fillStyle='#fff';for(let i=0;i<4;i++){rr(c,x+i*16,y,12,o.h,4)}c.fillStyle='#e8372c';c.fillRect(x-2,y+9,o.w+2,7);c.fillRect(x-2,y+23,o.w+2,7)}}
-return{view,mount};
+return{view,mount,hud};
 }

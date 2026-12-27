@@ -6,7 +6,7 @@
 
 ## Çalıştırma
 
-Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js`, `pet.js`, `pet-plus.js`, `parkour.js` ve `pics.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
+Kurulum gerekmez. `index.html`, `content.js`, `lessons.js`, `generator.js`, `pet.js`, `pet-plus.js`, `parkour.js`, `flight.js`, `compass.js`, `pictures.js` ve `pics.js` dosyalarını aynı klasöre indirip `index.html` dosyasını tarayıcıda açın. Sonuçlar o cihazdaki tarayıcıda saklanır.
 
 ### Telefona ekleme
 
@@ -21,6 +21,9 @@ GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → A
 - `pet.js`: papağanın dükkânındaki eşyalar, fiyatları ve çizimleri
 - `pet-plus.js`: dükkânın nadir ve efsane eşyaları, kanatlar, ışıltılar ve yeni ortamlar
 - `parkour.js`: parkur oyunu
+- `flight.js`: bulut uçuşu oyunu
+- `compass.js`: Yön Ustası, yönleri öğreten harita oyunu
+- `pictures.js`: resimli sorular, çocuk ve ülke çizimleri
 - `pics.js`: kelime resimleri (Fluent Emoji ve Circle Flags, MIT lisanslı)
 
 Ünite testleri 15 sorudur. “Boşluğa yaz” alıştırması 10 sorudur ve bütün cevaplar yazılır. “Cümle kur” alıştırmasında 10 cümle, fazladan iki kelimenin de bulunduğu parçalardan kurulur. “Zor test” 12 sorudur, her sorunun süresi vardır; soruları `generator.js` içinde `h:1` ile işaretlidir. Pahalı eşyaların bir kısmı altının yanında test yıldızı da ister (`pet-plus.js` içinde `s`). Her testte daha önce sorulmamış sorular öne alınır.
