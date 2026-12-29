@@ -34,3 +34,15 @@ GitHub Pages ile yayınlanan adresi iPhone'da Safari ile açın, **Paylaş → A
 Ünite testleri 15 sorudur. “Boşluğa yaz” alıştırması 10 sorudur ve bütün cevaplar yazılır. “Cümle kur” alıştırmasında 10 cümle, fazladan iki kelimenin de bulunduğu parçalardan kurulur. “Zor test” 12 sorudur, her sorunun süresi vardır; soruları `generator.js` içinde `h:1` ile işaretlidir. Pahalı eşyaların bir kısmı altının yanında test yıldızı da ister (`pet-plus.js` içinde `s`). Her testte daha önce sorulmamış sorular öne alınır.
 
 Yeni soruları `content.js` içindeki listelerin **sonuna** ekleyin. Kayıtlı sonuçlar soruları sırasına göre tanıdığı için aradan soru silmeyin. `generator.js` içindeki var olan anahtarları da değiştirmeyin.
+
+## Türkçe
+
+`turkce/` klasörü ayrı bir uygulamadır: **Adım Adım Türkçe**. 4. sınıf Türkçe dersinin 25 konusunu sınava yönelik, sırayla çalıştırır: konu, çözümlü soru, 6 soru, açıklama ve yanlışta aynı kuraldan düzeltme sorusu. Her 5 konuda bir ara deneme, sonda genel deneme vardır. Papağan, altın ve oyun yoktur.
+
+Çalıştırmak için `turkce/index.html`, `konular1.js` ve `konular2.js` aynı klasörde olmalıdır. Sonuçlar o cihazdaki tarayıcıda, diğer uygulamalardan ayrı saklanır.
+
+- `turkce/index.html`: ekranlar ve uygulamanın çalışması
+- `turkce/konular1.js`, `turkce/konular2.js`: konu anlatımları, çözümlü sorular ve 300 soru
+- `turkce/kontrol.js`: soruları değiştirdikten sonra `node turkce/kontrol.js` ile şıkları ve soru sayılarını denetler
+
+Kayıtlı sonuçlar soruları sırasına göre tanır. Var olan soruların yerini değiştirmeyin.
