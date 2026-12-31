@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Eskişehir'de ne var</title>
+<meta name="claude:search" content="Eskişehir'deki yaklaşan etkinliklerin listesi: tiyatro, konser, stand-up, sergi, kurs ve atölye, çocuk oyunları. Kişi tarihe, türe, mekâna ve fiyata göre süzer, arar, takip ettiklerini yıldızlar, bilet sayfasına gider ve takvimine ekler. Üstte renkli Odunpazarı evleri ve Porsuk çizimi, altında gün gün etkinlik listesi. Etkinlik rehberi, şehir ajandası.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ne var?">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#ffc94d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23305e" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12172b);--ink:light-dark(#1d2142,#f1f2fb);--mute:light-dark(#5b5f7d,#aeb4d6);--line:light-dark(#dfe0ea,#303859);--soft:light-dark(#fff3d3,#1e2644);--sky:light-dark(#ffc94d,#23305e);--act:light-dark(#b8322a,#ff9a86);--onact:light-dark(#fff,#3a0d08);--river:light-dark(#1f7a8c,#155a69);
+--tiyatro:light-dark(#b8322a,#ff9a86);--konser:light-dark(#5a3fb5,#b9a6ff);--standup:light-dark(#a34a00,#ffb26b);--sergi:light-dark(#17697a,#74d3e4);--kurs:light-dark(#2f6b2c,#93d58d);--cocuk:light-dark(#b0246e,#ff9ccb);--diger:light-dark(#4b5170,#c3c8e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}a{color:var(--act)}
+.w{max-width:860px;margin:auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+header{background:var(--sky);overflow:hidden}
+header .w{padding-top:26px}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+header p{margin-top:8px;font-size:17px;font-weight:500}
+header svg{display:block;width:100%;height:clamp(120px,24vw,190px);margin-top:4px}
+#haber{background:var(--ink);color:var(--bg)}
+#haber .w{padding-block:12px;display:grid;gap:2px}
+#haber button{all:unset;cursor:pointer;padding-block:6px;font-weight:600}
+#haber button:focus-visible{outline:3px solid var(--sky)}
+.suz{padding-block:18px 8px;display:grid;gap:12px}
+.ara{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+input[type=search],select,input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+select{text-overflow:ellipsis}
+.cip{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}
+.cip button,#yildiz{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;font-weight:600}
+.cip small{font-size:14px;font-weight:500;opacity:.75;margin-left:5px}
+.cip [aria-pressed=true],#yildiz[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--bg)}
+#tur{flex-wrap:wrap}#tur button{padding-inline:11px}
+.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sec label{font-size:14px;color:var(--mute);display:grid;gap:3px}.sec :is(select,input){color:var(--ink);font-size:16px}
+.durum{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:var(--mute)}
+.duz{border:0;background:none;color:var(--act);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
+h2{font-size:21px;font-weight:800;padding:22px 0 8px;border-bottom:2px solid var(--ink)}
+h2 span{font-weight:500;color:var(--mute);font-size:16px;margin-left:6px}
+.e{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:0 12px;border-bottom:1px solid var(--line);align-items:center}
+.e>button:first-child{all:unset;cursor:pointer;grid-column:1/3;display:grid;grid-template-columns:subgrid;padding-block:13px}
+.e>button:first-child:focus-visible{outline:3px solid var(--act)}
+.sa{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35}
+.sa i{font-style:normal;font-weight:500;font-size:14px;color:var(--mute)}
+.ad{font-weight:700;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.al{color:var(--mute);font-size:15px;margin-top:2px}
+.al b{color:var(--c);font-weight:700}
+.fi{font-weight:600;color:var(--ink);white-space:nowrap}
+.yeni{background:var(--act);color:var(--onact);font-size:13px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.st{border:0;background:none;width:44px;height:44px;padding:9px;margin-right:-8px;color:var(--mute)}
+.st svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.st[aria-pressed=true]{color:var(--act)}.st[aria-pressed=true] svg{fill:currentColor}
+.bos{padding:44px 0;display:grid;gap:10px;justify-items:start}
+.bos b{font-size:21px}
+.dolu{background:var(--act);color:var(--onact);border:0;border-radius:10px;padding:11px 18px;font-weight:700;text-decoration:none;display:block;text-align:center;min-height:46px}
+.cizgi{border:1.5px solid var(--line);background:none;border-radius:10px;padding:10px 18px;font-weight:600;text-decoration:none;color:var(--ink);display:block;text-align:center;min-height:46px}
+#daha{width:100%;margin-top:20px}
+footer{background:var(--soft);margin-top:44px;padding-block:26px 40px;font-size:15px}
+footer .w{display:grid;gap:10px}footer h3{font-size:17px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:88dvh;border-radius:18px;margin:auto}
+dialog::backdrop{background:#0a0d1cb0}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0;width:100%}}
+.ust{background:var(--c);color:var(--bg);padding:16px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.ust h2{border:0;padding:0;font-size:25px;line-height:1.15;grid-column:1;overflow-wrap:anywhere}
+.ust button{border:0;background:none;width:44px;height:44px;font-size:28px;line-height:1;margin:-8px -10px 0 0}
+.ic{padding:18px;display:grid;gap:16px}
+dl{margin:0;display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px 12px}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.btn{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.ic ul{padding:0;list-style:none;display:grid}
+.ic li{border-top:1px solid var(--line)}.ic li>*{display:flex;justify-content:space-between;gap:12px;padding-block:11px;width:100%;text-align:left}
+.ic li button{border:0;background:none;padding-inline:0;font-weight:500}
+@media(max-width:420px){.sec{grid-template-columns:repeat(2,minmax(0,1fr))}.sec label:first-child{grid-column:1/-1}.e{grid-template-columns:50px minmax(0,1fr) auto}}
+</style></head><body>
+<header><div class="w"><h1>Eskişehir'de ne var?</h1><p id="ozet"></p></div>
+<svg id="evler" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Odunpazarı evleri ve Porsuk Çayı"></svg></header>
+<section id="haber" hidden aria-label="Takip ettiklerinden yaklaşanlar"><div class="w" id="haberic"></div></section>
+<main class="w">
+<div class="suz">
+<div class="ara"><input type="search" id="q" placeholder="Etkinlik, sanatçı veya mekân ara" aria-label="Ara" autocomplete="off"><button id="yildiz" aria-pressed="false">Takip</button></div>
+<div class="cip" id="zaman" role="group" aria-label="Ne zaman"></div>
+<div class="cip" id="tur" role="group" aria-label="Tür"></div>
+<div class="sec"><label>Mekân<select id="mekan"></select></label>
+<label>Fiyat<select id="fiyat"><option value="">Hepsi</option><option value="0">Ücretsiz</option><option value="250">250 ₺'ye kadar</option><option value="500">500 ₺'ye kadar</option><option value="1000">1.000 ₺'ye kadar</option></select></label>
+<label>Belli bir gün<input type="date" id="gun"></label></div>
+</div>
+<div class="durum"><span id="say" role="status"></span><button class="duz" id="sil" hidden>Süzgeçleri temizle</button></div>
+<div id="liste"></div>
+<button class="cizgi" id="daha" hidden>Daha fazla göster</button>
+</main>
+<footer><div class="w"><h3>Bilgiler nereden geliyor?</h3><p id="kaynak"></p><p>Fiyatlar başlangıç fiyatıdır ve siteden siteye değişir. Gitmeden önce tarih, saat ve bileti bilet sayfasından kontrol et.</p></div></footer>
+<dialog id="d" aria-labelledby="dad"></dialog>
+<script src="veriler.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), {guncel,liste}=window.VERI;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kucuk=s=>s.toLocaleLowerCase('tr');
+// Aramada "sark" da "şark" da aynı sonucu verir
+const sade=s=>kucuk(s).replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const oku=(k,v)=>{try{return JSON.parse(localStorage.getItem('esk-'+k))??v}catch{return v}};
+const yaz=(k,v)=>{try{localStorage.setItem('esk-'+k,JSON.stringify(v))}catch{}};
+const TUR={tiyatro:'Tiyatro',konser:'Konser',standup:'Stand-up',sergi:'Sergi',kurs:'Kurs ve atölye',cocuk:'Çocuk',diger:'Eğlence ve diğer'};
+const ZAMAN={hepsi:'Tümü',bugun:'Bugün',yarin:'Yarın',hs:'Hafta sonu',yedi:'7 gün',ay:'30 gün'};
+
+// Tarihler yerel 'YYYY-AA-GG' metni olarak karşılaştırılır
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const tarih=s=>{const[y,a,g]=s.split('-');return new Date(y,a-1,g)};
+const ekle=(s,n)=>{const d=tarih(s);d.setDate(d.getDate()+n);return iso(d)};
+const bugun=iso(new Date()), haftaGun=tarih(bugun).getDay();
+const cmt=haftaGun===0?bugun:ekle(bugun,6-haftaGun), paz=haftaGun===0?bugun:ekle(cmt,1);
+const fark=s=>Math.round((tarih(s)-tarih(bugun))/864e5);
+const gunAd=(s,o)=>tarih(s).toLocaleDateString('tr-TR',o);
+const kisa=s=>gunAd(s,{day:'numeric',month:'short'}), uzun=s=>gunAd(s,{day:'numeric',month:'long',weekday:'long'});
+const uzak=s=>{const n=fark(s);return n<=0?'bugün':n===1?'yarın':n+' gün sonra'};
+const bitis=e=>e.bit||e.bas;
+const para=e=>e.fiyat===0?'Ücretsiz':e.fiyat?e.fiyat.toLocaleString('tr-TR')+' ₺':'';
+
+const L=liste.filter(e=>bitis(e)>=bugun);
+L.forEach(e=>e.ara=sade([e.ad,e.mekan,TUR[e.tur],e.not||'',...(e.secenek||[]).map(x=>x.ad)].join(' ')));
+const S={q:'',zaman:'hepsi',tur:[],mekan:'',fiyat:'',gun:'',yildiz:false,...oku('suz',{})};
+if(S.gun&&S.gun<bugun)S.gun='';
+if(!L.some(e=>e.mekan===S.mekan))S.mekan='';
+let yildiz=new Set(oku('yildiz',[])), adet=60;
+
+// "Yeni": önceki ziyarette listede olmayanlar. İlk ziyarette hiçbiri işaretlenmez.
+const once=oku('gorulen',null), yeni=new Set(once?L.filter(e=>!once.includes(e.id)).map(e=>e.id):[]);
+yaz('gorulen',L.map(e=>e.id));
+
+const aralik=()=>S.gun?[S.gun,S.gun]:({hepsi:[bugun,'9999'],bugun:[bugun,bugun],yarin:[ekle(bugun,1),ekle(bugun,1)],hs:[cmt,paz],yedi:[bugun,ekle(bugun,6)],ay:[bugun,ekle(bugun,29)]})[S.zaman];
+const uyar=(e,turHaric)=>{const[a,b]=aralik();
+  return bitis(e)>=a&&e.bas<=b&&(turHaric||!S.tur.length||S.tur.includes(e.tur))&&(!S.mekan||e.mekan===S.mekan)
+  &&(S.fiyat===''||(e.fiyat!=null&&e.fiyat<=+S.fiyat))&&(!S.yildiz||yildiz.has(e.id))&&sade(S.q).split(/\s+/).every(k=>e.ara.includes(k))};
+
+const YILDIZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg>';
+const yBtn=e=>`<button class="st" data-y="${esc(e.id)}" aria-pressed="${yildiz.has(e.id)}" aria-label="${esc(e.ad)} takip et">${YILDIZ}</button>`;
+const satir=e=>`<div class="e" style="--c:var(--${e.tur})"><button data-e="${esc(e.id)}"><span class="sa">${e.bit?`<i>${kisa(e.bit)}<br>son gün</i>`:e.saat?e.saat.map(esc).join('<br>'):'<i>Saat?</i>'}</span><span><span class="ad">${esc(e.ad)}</span>${yeni.has(e.id)?'<span class="yeni">Yeni</span>':''}<div class="al"><b>${TUR[e.tur]}</b> · ${esc(e.mekan)}${para(e)?` · <span class="fi">${para(e)}</span>`:''}</div></span></button>${yBtn(e)}</div>`;
+
+function ciz(){
+  yaz('suz',S);
+  const r=L.filter(e=>uyar(e)), suren=r.filter(e=>e.bit&&e.bas<=bugun), gunler={};
+  const [a]=aralik(), kalan=r.filter(e=>!suren.includes(e));
+  kalan.slice(0,adet).forEach(e=>(gunler[e.bas<a?a:e.bas]??=[]).push(e));
+  let h=suren.length?`<h2>Şu an devam eden</h2>${suren.map(satir).join('')}`:'';
+  for(const g of Object.keys(gunler).sort())h+=`<h2>${uzun(g)}<span>${uzak(g)}</span></h2>${gunler[g].map(satir).join('')}`;
+  $('liste').innerHTML=h||`<div class="bos"><b>${S.yildiz&&!yildiz.size?'Henüz takip ettiğin etkinlik yok':'Bu seçimle etkinlik bulunamadı'}</b><span>${S.yildiz&&!yildiz.size?'Bir etkinliğin yanındaki yıldıza dokun; yaklaşınca burada en üstte görürsün.':'Tarihi genişlet ya da süzgeçleri temizle.'}</span></div>`;
+  $('daha').hidden=kalan.length<=adet;
+  $('say').textContent=r.length+' etkinlik';
+  $('sil').hidden=!(S.q||S.zaman!=='hepsi'||S.tur.length||S.mekan||S.fiyat!==''||S.gun||S.yildiz);
+  $('zaman').innerHTML=Object.entries(ZAMAN).map(([k,v])=>`<button data-z="${k}" aria-pressed="${!S.gun&&S.zaman===k}">${v}</button>`).join('');
+  $('tur').innerHTML=Object.entries(TUR).map(([k,v])=>`<button data-t="${k}" style="--c:var(--${k})" aria-pressed="${S.tur.includes(k)}">${v}<small>${L.filter(e=>e.tur===k&&uyar(e,1)).length}</small></button>`).join('');
+  $('yildiz').setAttribute('aria-pressed',S.yildiz);$('yildiz').textContent=yildiz.size?`Takip (${L.filter(e=>yildiz.has(e.id)).length})`:'Takip';
+  for(const k of['mekan','fiyat','gun','q'])if($(k).value!==S[k])$(k).value=S[k];
+  const yak=L.filter(e=>yildiz.has(e.id)&&bitis(e)>=bugun&&fark(e.bas)<=7).slice(0,3);
+  $('haber').hidden=!yak.length;
+  $('haberic').innerHTML=yak.map(e=>`<button data-e="${esc(e.id)}">${esc(e.ad)}: ${e.bas<bugun?'devam ediyor':uzak(e.bas)}${e.saat?', '+esc(e.saat[0]):''}, ${esc(e.mekan)}</button>`).join('');
+}
+
+const damga=(g,s)=>g.replaceAll('-','')+(s?'T'+s.replace(':','')+'00':'');
+// Bitiş saatleri duyurulmadığı için takvime 2 saatlik kayıt düşülür
+const bitSaat=(g,s)=>{const d=tarih(g);d.setHours(+s.slice(0,2)+2,+s.slice(3));return damga(iso(d),String(d.getHours()).padStart(2,'0')+':'+s.slice(3))};
+const aralikT=(e,s)=>s?[damga(e.bas,s),bitSaat(e.bas,s)]:[damga(e.bas),damga(ekle(bitis(e),1))];
+function google(e){const[b,s]=aralikT(e,e.saat?.[0]);
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.ad,dates:b+'/'+s,ctz:'Europe/Istanbul',location:e.mekan+', Eskişehir',details:e.link})}
+function ics(e){const s=e.saat?.[0],[b,t]=aralikT(e,s),k=x=>x.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),z=s?'':';VALUE=DATE';
+  // UTC'ye çevrilir: Türkiye yıl boyu UTC+3
+  const u=x=>{if(!s)return x;const d=new Date(Date.UTC(+x.slice(0,4),+x.slice(4,6)-1,+x.slice(6,8),+x.slice(9,11)-3,+x.slice(11,13)));return d.toISOString().replace(/[-:]|\.\d+/g,'')};
+  const al=t=>`BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${k(e.ad)}\r\nTRIGGER:${t}\r\nEND:VALARM\r\n`;
+  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Eskisehirde ne var//TR\r\nBEGIN:VEVENT\r\nUID:${e.id}@eskisehir\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}\r\nDTSTART${z}:${u(b)}\r\nDTEND${z}:${u(t)}\r\nSUMMARY:${k(e.ad)}\r\nLOCATION:${k(e.mekan+', Eskişehir')}\r\nURL:${e.link}\r\n${al('-P1D')}${s?al('-PT3H'):''}END:VEVENT\r\nEND:VCALENDAR\r\n`}
+const cerceve=(()=>{try{return self!==top}catch{return true}})();
+
+function ac(id){
+  const e=L.find(x=>x.id===id);if(!e)return;
+  const link=(u,ad,c='cizgi')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(ad)}</a>`;
+  const site=u=>u.includes('biletinial')?"Biletinial'de bak":u.includes('bilettakvimi')?'Bileti bul':'Ayrıntılara bak';
+  const diger=L.filter(x=>x!==e&&x.ad===e.ad&&x.mekan===e.mekan&&!e.bit).slice(0,8);
+  const yer=!/^(Online|Yer için|Şehir Tiy|ESMEK)/.test(e.mekan);
+  $('d').innerHTML=`<div class="ust" style="--c:var(--${e.tur})"><span>${TUR[e.tur]}</span><button data-kapat aria-label="Kapat">×</button><h2 id="dad">${esc(e.ad)}</h2></div><div class="ic">
+<dl><dt>Tarih</dt><dd>${e.bit?kisa(e.bas)+' – '+gunAd(e.bit,{day:'numeric',month:'long',year:'numeric'}):uzun(e.bas)+' ('+uzak(e.bas)+')'}</dd>
+<dt>Saat</dt><dd>${e.saat?e.saat.map(esc).join(' ve '):e.bit?'Aşağıdaki nota ya da kaynağa bak':'Duyurulmamış, bilet sayfasına bak'}</dd>
+<dt>Yer</dt><dd>${esc(e.mekan)}</dd><dt>Fiyat</dt><dd>${e.fiyat===0?'Ücretsiz':e.fiyat?para(e)+"'den başlıyor":'Belirtilmemiş'}</dd></dl>
+${e.not?`<p>${esc(e.not)}</p>`:''}
+<div class="btn">${link(e.link2||e.link,e.link2?site(e.link2):e.linkAd||site(e.link),'dolu')}${e.link2?link(e.link,site(e.link)):''}${yer?link('https://www.google.com/maps/search/?'+new URLSearchParams({api:1,query:e.mekan+' Eskişehir'}),'Haritada aç'):''}${link(google(e),"Google Takvim'e ekle")}${cerceve?'':`<a class="cizgi" id="ics" download="etkinlik.ics">Takvime ekle (hatırlatmalı)</a>`}<button class="cizgi" data-y="${esc(e.id)}">${yildiz.has(e.id)?'Takipten çıkar':'Takip et'}</button></div>
+${e.secenek?`<div><b>Atölye seçenekleri</b><ul>${e.secenek.map(x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener"><span>${esc(x.ad)}</span><span>${para(x)}</span></a></li>`).join('')}</ul></div>`:''}
+${diger.length?`<div><b>Diğer tarihler</b><ul>${diger.map(x=>`<li><button data-e="${esc(x.id)}"><span>${uzun(x.bas)}</span><span>${esc(x.saat?.join(', ')||'')}</span></button></li>`).join('')}</ul></div>`:''}
+<p style="color:var(--mute);font-size:15px">Kaynak: ${esc(e.kaynak)}</p></div>`;
+  if(!cerceve)$('ics').href=URL.createObjectURL(new Blob([ics(e)],{type:'text/calendar;charset=utf-8'}));
+  if(!$('d').open)$('d').showModal();$('d').scrollTop=0;
+}
+
+document.addEventListener('click',v=>{
+  const b=v.target.closest('button');
+  if(v.target===$('d'))return $('d').close();
+  if(!b)return;const t=b.dataset;
+  if('kapat' in t)$('d').close();
+  else if(t.e)ac(t.e);
+  else if(t.y){yildiz.has(t.y)?yildiz.delete(t.y):yildiz.add(t.y);yaz('yildiz',[...yildiz]);ciz();if($('d').open)b.textContent=yildiz.has(t.y)?'Takipten çıkar':'Takip et';else [...document.querySelectorAll('.st')].find(x=>x.dataset.y===t.y)?.focus()}
+  else if(t.z){S.zaman=t.z;S.gun='';adet=60;ciz();document.querySelector(`[data-z=${t.z}]`).focus()}
+  else if(t.t){S.tur=S.tur.includes(t.t)?S.tur.filter(x=>x!==t.t):[...S.tur,t.t];adet=60;ciz();document.querySelector(`[data-t=${t.t}]`).focus()}
+  else if(b.id==='yildiz'){S.yildiz=!S.yildiz;adet=60;ciz()}
+  else if(b.id==='sil'){Object.assign(S,{q:'',zaman:'hepsi',tur:[],mekan:'',fiyat:'',gun:'',yildiz:false});adet=60;ciz()}
+  else if(b.id==='daha'){adet+=60;ciz()}
+});
+for(const k of['mekan','fiyat','gun','q'])$(k).addEventListener('input',v=>{S[k]=v.target.value;adet=60;ciz()});
+
+const sayi={};L.forEach(e=>sayi[e.mekan]=(sayi[e.mekan]||0)+1);
+$('mekan').innerHTML='<option value="">Bütün mekânlar</option>'+Object.keys(sayi).sort((a,b)=>a.localeCompare(b,'tr')).map(m=>`<option value="${esc(m)}">${esc(m)} (${sayi[m]})</option>`).join('');
+$('gun').min=bugun;
+const hs=L.filter(e=>!e.bit&&e.bas>=cmt&&e.bas<=paz).length, yas=-fark(guncel);
+$('ozet').textContent=`Bu hafta sonu ${hs}, toplam ${L.length} etkinlik${yeni.size?`; ${yeni.size} tanesi yeni`:''}.`;
+$('kaynak').textContent=`Bilet Takvimi, Biletinial, belediye programları ve yerel haberler. Liste en son ${gunAd(guncel,{day:'numeric',month:'long',year:'numeric'})} tarihinde yenilendi.${yas>7?' Üzerinden '+yas+' gün geçti; yeni etkinlikler eksik olabilir.':''}`;
+
+// Odunpazarı evleri: taş zemin kat, çıkmalı üst kat, kiremit çatı
+const R=['#c9483b','#f4efe2','#2f86a0','#e58f3a','#8c5fb0','#f3e3b0','#d9648c','#5b9bd0'],P=[128,150,120,142,134,152,124,146];
+let x=-20,h='<rect y="160" width="1200" height="30" style="fill:var(--river)"/>';
+for(let i=0;x<1210;i++){const w=P[i%8],y=48+(i*37%30),c=R[i%8],u=160-y;
+  h+=`<rect x="${x+8}" y="${y+u*.52}" width="${w-16}" height="${u*.48}" fill="#d8cbb4"/><rect x="${x}" y="${y}" width="${w}" height="${u*.55}" fill="${c}"/><rect x="${x+w*.72}" y="${y}" width="${w*.28}" height="${u*.55}" fill="#1d2142" opacity=".14"/><rect x="${x+8}" y="${y+u*.55}" width="${w-16}" height="6" fill="#1d2142" opacity=".28"/><path d="M${x-9} ${y}h${w+18}l-20-22h${-(w-22)}z" fill="#8f3524"/><path d="M${x-9} ${y}h${w+18}v5h${-(w+18)}z" fill="#5f2116"/>`;
+  for(let k=0;k<3;k++){const a=x+w*(.12+k*.29);h+=`<rect x="${a}" y="${y+14}" width="${w*.17}" height="${u*.31}" fill="#fff"/><rect x="${a+3}" y="${y+17}" width="${w*.17-6}" height="${u*.31-6}" fill="${(i+k)%3?'#2b3568':'#ffe39a'}"/><path d="M${a+w*.085} ${y+15}v${u*.29}" stroke="#fff" stroke-width="2.5"/>`}
+  h+=`<path d="M${x+w*.4} 160v${-u*.3}q${w*.1}-${u*.1} ${w*.2} 0V160z" fill="#5a3422"/><rect x="${x+w*.14}" y="${160-u*.3}" width="${w*.15}" height="${u*.17}" fill="#2b3568"/><rect x="${x+w*.72}" y="${160-u*.3}" width="${w*.15}" height="${u*.17}" fill="#2b3568"/>`;x+=w+4}
+h+='<rect y="158" width="1200" height="6" fill="#efe6d2"/><path d="M560 166h150q-8 15-26 15H590q-22 0-30-15z" fill="#1d2142"/><path d="M572 166h124l-3 5H576z" fill="#c9483b"/><path d="M560 166q-10-3-12-13M710 166q10-3 12-13" stroke="#1d2142" stroke-width="4" fill="none"/><path d="M60 178h90M250 172h60M800 176h110M1000 171h70M420 180h70" stroke="#fff" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>';
+$('evler').innerHTML=h;
+ciz();
+}
+</script></body></html>
