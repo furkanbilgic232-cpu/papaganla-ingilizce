@@ -54,3 +54,7 @@ Kayıtlı sonuçlar soruları sırasına göre tanır. Var olan soruların yerin
 ## Fen Bilimleri
 
 `fen-bilimleri/` klasörü ayrı bir uygulamadır: **Adım Adım Fen**. 4. sınıf Fen Bilimleri dersinin 4 ünitedeki 18 konusunu Türkçe uygulamasıyla aynı düzende çalıştırır. 216 soru vardır; `node fen-bilimleri/kontrol.js` soruları denetler. Kayıtlı sonuçlar soruları sırasına göre tanır, yeni soruları sona ekleyin.
+
+## Sosyal Bilgiler ve Din Kültürü
+
+`sosyal-din/` klasörü ayrı bir uygulamadır: **Adım Adım Sosyal ve Din**. 4. sınıf Sosyal Bilgiler (15 konu, `konular1.js`) ile Din Kültürü ve Ahlak Bilgisi (10 konu, `konular2.js`) derslerini Türkçe uygulamasıyla aynı düzende çalıştırır. 300 soru vardır; `node sosyal-din/kontrol.js` soruları denetler. Kayıtlı sonuçlar soruları sırasına göre tanır, yeni soruları sona ekleyin.
