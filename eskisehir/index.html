@@ -109,7 +109,7 @@ const kucuk=s=>s.toLocaleLowerCase('tr');
 const sade=s=>kucuk(s).replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const oku=(k,v)=>{try{return JSON.parse(localStorage.getItem('esk-'+k))??v}catch{return v}};
 const yaz=(k,v)=>{try{localStorage.setItem('esk-'+k,JSON.stringify(v))}catch{}};
-const TUR={konser:'Konser ve canlı müzik',tiyatro:'Tiyatro',standup:'Stand-up',sergi:'Sergi',festival:'Festival',kurs:'Kurs ve atölye',cocuk:'Çocuk',soylesi:'Söyleşi ve kongre',diger:'Eğlence ve diğer'};
+const TUR={konser:'Konser ve canlı müzik',tiyatro:'Tiyatro',standup:'Stand-up',sergi:'Sergi',festival:'Festival ve fuar',kurs:'Kurs ve atölye',cocuk:'Çocuk',soylesi:'Söyleşi ve kongre',diger:'Eğlence ve diğer'};
 const ZAMAN={hepsi:'Tümü',bugun:'Bugün',yarin:'Yarın',hs:'Hafta sonu',yedi:'7 gün',ay:'30 gün'};
 
 // Tarihler yerel 'YYYY-AA-GG' metni olarak karşılaştırılır
@@ -217,7 +217,7 @@ $('mekan').innerHTML='<option value="">Bütün mekânlar</option>'+Object.keys(s
 $('gun').min=bugun;
 const hs=L.filter(e=>!e.bit&&e.bas>=cmt&&e.bas<=paz).length, yas=-fark(guncel);
 $('ozet').textContent=`Bu hafta sonu ${hs}, toplam ${L.length} etkinlik${yeni.size?`; ${yeni.size} tanesi yeni`:''}.`;
-$('kaynak').textContent=`Bilet Takvimi, Biletinial, KonserBilet, Ücretsiz Etkinlik Takvimi, Orası Burası, belediye programları ve yerel haberler. Liste en son ${gunAd(guncel,{day:'numeric',month:'long',year:'numeric'})} tarihinde yenilendi.${yas>7?' Üzerinden '+yas+' gün geçti; yeni etkinlikler eksik olabilir.':''}`;
+$('kaynak').textContent=`Bilet Takvimi, Biletinial, KonserBilet, BiletLink, Fuar Kongre Merkezi, Ücretsiz Etkinlik Takvimi, Orası Burası, belediye programları ve yerel haberler. Liste en son ${gunAd(guncel,{day:'numeric',month:'long',year:'numeric'})} tarihinde yenilendi.${yas>7?' Üzerinden '+yas+' gün geçti; yeni etkinlikler eksik olabilir.':''}`;
 
 // Odunpazarı evleri: taş zemin kat, çıkmalı üst kat, kiremit çatı
 const R=['#c9483b','#f4efe2','#2f86a0','#e58f3a','#8c5fb0','#f3e3b0','#d9648c','#5b9bd0'],P=[128,150,120,142,134,152,124,146];
