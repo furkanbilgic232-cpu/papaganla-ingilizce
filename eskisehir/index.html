@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Eskişehir'de ne var</title>
-<meta name="claude:search" content="Eskişehir'deki yaklaşan etkinliklerin listesi: tiyatro, konser, stand-up, sergi, kurs ve atölye, çocuk oyunları. Kişi tarihe, türe, mekâna ve fiyata göre süzer, arar, takip ettiklerini yıldızlar, bilet sayfasına gider ve takvimine ekler. Üstte renkli Odunpazarı evleri ve Porsuk çizimi, altında gün gün etkinlik listesi. Etkinlik rehberi, şehir ajandası.">
+<meta name="claude:search" content="Eskişehir'deki yaklaşan etkinliklerin listesi: konser ve canlı müzik, tiyatro, stand-up, sergi, festival, kurs ve atölye, söyleşi, çocuk oyunları. Kişi tarihe, türe, mekâna ve fiyata göre süzer, arar, takip ettiklerini yıldızlar, bilet sayfasına gider ve takvimine ekler. Üstte renkli Odunpazarı evleri ve Porsuk çizimi, altında gün gün etkinlik listesi. Etkinlik rehberi, şehir ajandası.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#12172b);--ink:light-dark(#1d2142,#f1f2fb);--mute:light-dark(#5b5f7d,#aeb4d6);--line:light-dark(#dfe0ea,#303859);--soft:light-dark(#fff3d3,#1e2644);--sky:light-dark(#ffc94d,#23305e);--act:light-dark(#b8322a,#ff9a86);--onact:light-dark(#fff,#3a0d08);--river:light-dark(#1f7a8c,#155a69);
---tiyatro:light-dark(#b8322a,#ff9a86);--konser:light-dark(#5a3fb5,#b9a6ff);--standup:light-dark(#a34a00,#ffb26b);--sergi:light-dark(#17697a,#74d3e4);--kurs:light-dark(#2f6b2c,#93d58d);--cocuk:light-dark(#b0246e,#ff9ccb);--diger:light-dark(#4b5170,#c3c8e6)}
+--tiyatro:light-dark(#b8322a,#ff9a86);--konser:light-dark(#5a3fb5,#b9a6ff);--standup:light-dark(#a34a00,#ffb26b);--sergi:light-dark(#17697a,#74d3e4);--kurs:light-dark(#2f6b2c,#93d58d);--cocuk:light-dark(#b0246e,#ff9ccb);--festival:light-dark(#7a5200,#ffd262);--soylesi:light-dark(#2456a6,#9cc2ff);--diger:light-dark(#4b5170,#c3c8e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -109,7 +109,7 @@ const kucuk=s=>s.toLocaleLowerCase('tr');
 const sade=s=>kucuk(s).replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const oku=(k,v)=>{try{return JSON.parse(localStorage.getItem('esk-'+k))??v}catch{return v}};
 const yaz=(k,v)=>{try{localStorage.setItem('esk-'+k,JSON.stringify(v))}catch{}};
-const TUR={tiyatro:'Tiyatro',konser:'Konser',standup:'Stand-up',sergi:'Sergi',kurs:'Kurs ve atölye',cocuk:'Çocuk',diger:'Eğlence ve diğer'};
+const TUR={konser:'Konser ve canlı müzik',tiyatro:'Tiyatro',standup:'Stand-up',sergi:'Sergi',festival:'Festival',kurs:'Kurs ve atölye',cocuk:'Çocuk',soylesi:'Söyleşi ve kongre',diger:'Eğlence ve diğer'};
 const ZAMAN={hepsi:'Tümü',bugun:'Bugün',yarin:'Yarın',hs:'Hafta sonu',yedi:'7 gün',ay:'30 gün'};
 
 // Tarihler yerel 'YYYY-AA-GG' metni olarak karşılaştırılır
@@ -130,7 +130,7 @@ L.forEach(e=>e.ara=sade([e.ad,e.mekan,TUR[e.tur],e.not||'',...(e.secenek||[]).ma
 const S={q:'',zaman:'hepsi',tur:[],mekan:'',fiyat:'',gun:'',yildiz:false,...oku('suz',{})};
 if(S.gun&&S.gun<bugun)S.gun='';
 if(!L.some(e=>e.mekan===S.mekan))S.mekan='';
-let yildiz=new Set(oku('yildiz',[])), adet=60;
+let yildiz=new Set(oku('yildiz',[])), adet=120;
 
 // "Yeni": önceki ziyarette listede olmayanlar. İlk ziyarette hiçbiri işaretlenmez.
 const once=oku('gorulen',null), yeni=new Set(once?L.filter(e=>!once.includes(e.id)).map(e=>e.id):[]);
@@ -204,20 +204,20 @@ document.addEventListener('click',v=>{
   if('kapat' in t)$('d').close();
   else if(t.e)ac(t.e);
   else if(t.y){yildiz.has(t.y)?yildiz.delete(t.y):yildiz.add(t.y);yaz('yildiz',[...yildiz]);ciz();if($('d').open)b.textContent=yildiz.has(t.y)?'Takipten çıkar':'Takip et';else [...document.querySelectorAll('.st')].find(x=>x.dataset.y===t.y)?.focus()}
-  else if(t.z){S.zaman=t.z;S.gun='';adet=60;ciz();document.querySelector(`[data-z=${t.z}]`).focus()}
-  else if(t.t){S.tur=S.tur.includes(t.t)?S.tur.filter(x=>x!==t.t):[...S.tur,t.t];adet=60;ciz();document.querySelector(`[data-t=${t.t}]`).focus()}
-  else if(b.id==='yildiz'){S.yildiz=!S.yildiz;adet=60;ciz()}
-  else if(b.id==='sil'){Object.assign(S,{q:'',zaman:'hepsi',tur:[],mekan:'',fiyat:'',gun:'',yildiz:false});adet=60;ciz()}
-  else if(b.id==='daha'){adet+=60;ciz()}
+  else if(t.z){S.zaman=t.z;S.gun='';adet=120;ciz();document.querySelector(`[data-z=${t.z}]`).focus()}
+  else if(t.t){S.tur=S.tur.includes(t.t)?S.tur.filter(x=>x!==t.t):[...S.tur,t.t];adet=120;ciz();document.querySelector(`[data-t=${t.t}]`).focus()}
+  else if(b.id==='yildiz'){S.yildiz=!S.yildiz;adet=120;ciz()}
+  else if(b.id==='sil'){Object.assign(S,{q:'',zaman:'hepsi',tur:[],mekan:'',fiyat:'',gun:'',yildiz:false});adet=120;ciz()}
+  else if(b.id==='daha'){adet+=120;ciz()}
 });
-for(const k of['mekan','fiyat','gun','q'])$(k).addEventListener('input',v=>{S[k]=v.target.value;adet=60;ciz()});
+for(const k of['mekan','fiyat','gun','q'])$(k).addEventListener('input',v=>{S[k]=v.target.value;adet=120;ciz()});
 
 const sayi={};L.forEach(e=>sayi[e.mekan]=(sayi[e.mekan]||0)+1);
 $('mekan').innerHTML='<option value="">Bütün mekânlar</option>'+Object.keys(sayi).sort((a,b)=>a.localeCompare(b,'tr')).map(m=>`<option value="${esc(m)}">${esc(m)} (${sayi[m]})</option>`).join('');
 $('gun').min=bugun;
 const hs=L.filter(e=>!e.bit&&e.bas>=cmt&&e.bas<=paz).length, yas=-fark(guncel);
 $('ozet').textContent=`Bu hafta sonu ${hs}, toplam ${L.length} etkinlik${yeni.size?`; ${yeni.size} tanesi yeni`:''}.`;
-$('kaynak').textContent=`Bilet Takvimi, Biletinial, belediye programları ve yerel haberler. Liste en son ${gunAd(guncel,{day:'numeric',month:'long',year:'numeric'})} tarihinde yenilendi.${yas>7?' Üzerinden '+yas+' gün geçti; yeni etkinlikler eksik olabilir.':''}`;
+$('kaynak').textContent=`Bilet Takvimi, Biletinial, KonserBilet, Ücretsiz Etkinlik Takvimi, Orası Burası, belediye programları ve yerel haberler. Liste en son ${gunAd(guncel,{day:'numeric',month:'long',year:'numeric'})} tarihinde yenilendi.${yas>7?' Üzerinden '+yas+' gün geçti; yeni etkinlikler eksik olabilir.':''}`;
 
 // Odunpazarı evleri: taş zemin kat, çıkmalı üst kat, kiremit çatı
 const R=['#c9483b','#f4efe2','#2f86a0','#e58f3a','#8c5fb0','#f3e3b0','#d9648c','#5b9bd0'],P=[128,150,120,142,134,152,124,146];

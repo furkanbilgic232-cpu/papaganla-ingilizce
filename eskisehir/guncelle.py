@@ -11,6 +11,9 @@ from concurrent.futures import ThreadPoolExecutor
 KLASOR = pathlib.Path(__file__).resolve().parent
 TAKVIM = "https://bilettakvimi.com"
 BILETINIAL = "https://biletinial.com"
+UCRETSIZ = "https://ucretsizetkinliktakvimi.com.tr"
+KONSERBILET = "https://konserbilet.com"
+ORASI = "https://orasiburasi.tr"
 SEHIR_T = "https://esbilet.com.tr/tr/events/ea60ced0-ca6a-a127-fcc7-3a23366d9848"
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 BUGUN = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).date()
@@ -22,10 +25,14 @@ MEKANLAR = [
     ("holly stone", "Holly Stone"), ("holly garden", "Holly Garden"), ("milyon", "Milyon Performance Hall"),
     ("mahfil", "Mahfil Sahne"), ("f stop", "F/Stop Salon"), ("izole", "İzole"), ("spr pub", "SPR Pub"),
     ("kim sahne", "Kim Sahne"), ("artcorner", "ArtCorner Sahne (Cassaba Modern)"), ("grand art", "Grand Art Sahne"),
-    ("yunus emre", "Yunus Emre Kültür Merkezi"), ("metin sürel", "TED Koleji Metin Sürel Kültür Merkezi"),
+    ("yunus emre k", "Yunus Emre Kültür Merkezi"), ("metin sürel", "TED Koleji Metin Sürel Kültür Merkezi"),
     ("teras", "Teras Sahne"), ("runa stage", "Runa Stage Art Cafe"), ("ergin orbey", "Ergin Orbey Sahnesi"),
-    ("dario fo", "Dario Fo Sahnesi"), ("fakülte", "Fakülte Osmangazi"), ("barok", "Barok Pub"), ("haus", "Haus"),
+    ("dario fo", "Dario Fo Sahnesi"), ("fakülte osmangazi", "Fakülte Osmangazi"), ("barok", "Barok Pub"), ("haus", "Haus"),
     ("froda", "Froda Food and Drink"), ("loba", "Loba Coffee & Bakery (Adalar)"), ("la boheme", "La Boheme Cafe"),
+    ("kent park", "Kent Park Festival Alanı"), ("masterpiece", "Masterpiece Eskişehir"), ("adalar sahne", "Adalar Sahne"), ("koral çalgan", "Anadolu Ü. Koral Çalgan Konser Salonu"),
+    ("yunus emre salonu", "Anadolu Ü. Öğrenci Merkezi Yunus Emre Salonu"), ("nasrettin hoca", "Anadolu Ü. Öğrenci Merkezi Nasrettin Hoca Salonu"),
+    ("faris akarsu", "Anadolu Ü. Faris Akarsu Salonu"), ("salon 2009", "Anadolu Ü. Salon 2009"), ("fuaye alanı", "Anadolu Ü. Öğrenci Merkezi Fuaye"),
+    ("osmangazi üniversitesi kongre", "ESOGÜ Kongre ve Kültür Merkezi"),
     ("orfe", "Orfe Rock Bar"), ("fuar", "Fuar Kongre Merkezi"), ("opera binası", "Büyükşehir Sanat ve Kültür Sarayı (Opera)"),
     ("sanat ve kültür sarayı", "Büyükşehir Sanat ve Kültür Sarayı (Opera)"), ("ilk adım", "İlk Adım 100. Yıl Düğün Salonları"), ("odunpazarı belediyesi şehir tiyatrosu", "Odunpazarı Belediye Tiyatrosu"),
 ]
@@ -65,8 +72,12 @@ def mekan(s):
 
 def tur_sec(ad, tur, saat):
     k = kucuk(ad)
-    if re.search(r"quiz|party|parti|balo", k):
-        return "diger"
+    if re.search(r"kongre|sempozyum|konferans|zirve|eğitimi$|tatbikat|hastalıklar", k):
+        return "soylesi"
+    if re.search(r"(müziği|çalgılar) topluluğu", k):
+        return "konser"
+    if "quiz" in k or "balo" in k or (tur != "konser" and re.search(r"party|parti", k)):
+        return "diger"  # DJ ve parti geceleri konser sayfasından geldiyse konser sayılır
     if re.search(r"stand.?up", k):
         return "standup"
     if "çocuk" in k or (tur == "tiyatro" and saat and saat <= "17:00"):
@@ -122,6 +133,103 @@ def biletinial(yol, tur):
     return out
 
 
+def ucretsiz():
+    """Ücretsiz Etkinlik Takvimi: önce liste sayfalarından adresler, sonra her etkinliğin kendi sayfası.
+
+    Sayfalardaki schema.org kaydı tarihi ve saati kesin verir; birden çok seansı olanlarda hepsi sayılır.
+    """
+    liste = ["", "/konserler", "/sergiler", "/festivaller", "/soylesiler", "/atolyeler", "/tiyatro", "/tiyatro?sayfa=2", "/diger", "?sayfa=2", "?sayfa=3", "?sayfa=4"]
+    with ThreadPoolExecutor(6) as h:
+        sayfalar = list(h.map(lambda y: oku(f"{UCRETSIZ}/eskisehir{y}"), liste))
+        yollar = sorted({y for s in sayfalar for y in re.findall(r'href="(/etkinlik/[^"?#]+)"', s)})
+        return [e for l in h.map(ucretsiz_tek, yollar) for e in l]
+
+
+def ucretsiz_tek(yol):
+    try:
+        s = oku(UCRETSIZ + yol)
+    except OSError:
+        return []
+    kayitlar = []
+    for b in re.findall(r'(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>', s):
+        k = json.loads(b)
+        kayitlar += [x for x in (k if isinstance(k, list) else k.get("@graph", [k])) if str(x.get("@type", "")).endswith("Event")]
+    if not kayitlar:
+        return []
+    k = kayitlar[0]
+    adres = k.get("location", {})
+    if "Eskişehir" not in json.dumps(adres, ensure_ascii=False):
+        return []
+    rozet = next((x for x in satirlar(s) if re.fullmatch(r"(Ücretsiz|Ücretli) \w+", x)), " Diğer").split()[-1]
+    tur = {"Konser": "konser", "Tiyatro": "tiyatro", "Atölye": "kurs", "Sergi": "sergi", "Söyleşi": "soylesi", "Festival": "festival"}.get(rozet, "diger")
+    ad = re.sub(r"''|“|”", '"', html.unescape(k["name"])).strip()
+    out = []
+    for x in kayitlar + [y for y in k.get("subEvent", []) if isinstance(y, dict)]:
+        bas, bit = x.get("startDate", ""), x.get("endDate") or ""
+        if not bas:
+            continue
+        saat = bas[11:16] if len(bas) > 10 else ""
+        e = dict(ad=ad, tur=tur_sec(ad, tur, "") if tur != "konser" else "konser", bas=bas[:10], mekan=mekan(adres.get("name", "Eskişehir")),
+                 fiyat=0 if k.get("isAccessibleForFree") else None, link=UCRETSIZ + yol, linkAd="Ayrıntılar ve bilet", kaynak="Ücretsiz Etkinlik Takvimi")
+        if saat and saat != "00:00":
+            e["saat"] = [saat]
+        # Gece yarısını geçen konser iki günlük sayılmaz
+        if bit[:10] > bas[:10] and not (saat >= "18:00" and bit[11:16] <= "06:00" and (dt.date.fromisoformat(bit[:10]) - dt.date.fromisoformat(bas[:10])).days == 1):
+            e["bit"] = bit[:10]
+            e.pop("saat", None)
+        if e not in out:
+            out.append(e)
+    return out
+
+
+def konserbilet():
+    out = []
+    for n in range(5):
+        ay, yil = (BUGUN.month - 1 + n) % 12, BUGUN.year + (BUGUN.month - 1 + n) // 12
+        ad_ay = AYLAR[ay].lower().translate(str.maketrans("şğıü", "sgiu"))
+        try:
+            l = satirlar(oku(f"{KONSERBILET}/takvim/{ad_ay}-{yil}/eskisehir"))
+        except OSError:  # o ay için sayfa yok
+            continue
+        gun = None
+        for i, x in enumerate(l):
+            if m := re.fullmatch(rf"(\d+) ({'|'.join(AYLAR)}) (\d{{4}}) · \d+ konser", x):
+                gun = f"{m[3]}-{AYLAR.index(m[2]) + 1:02}-{int(m[1]):02}"
+            m = re.fullmatch(r"(\d\d:\d\d) (.+) · Eskişehir(?: ₺([\d.]+))?", x)
+            if not (m and gun and l[i - 1].startswith("@@/etkinlikler/")):
+                continue
+            # Başlık ve mekân aynı satırda; mekânın başladığı yer bilinen adlardan bulunur
+            g, k = m[2], kucuk(m[2])
+            yer = [(k.rfind(a), a) for a, _ in MEKANLAR if k.rfind(a) > 0]
+            if not yer:
+                print("  mekânı tanınmayan konser atlandı:", g)
+                continue
+            bas = min(yer)[0]
+            ad = re.sub(r"\s+(Konseri\s+)?(Eskişehir\s*)?$", "", g[:bas])
+            out.append(dict(ad=ad, tur=tur_sec(ad, "konser", ""), bas=gun, saat=[m[1]], mekan=mekan(g[bas:]), fiyat=fiyat(m[3] or ""),
+                            link=KONSERBILET + l[i - 1][2:], kaynak="KonserBilet"))
+    return out
+
+
+def orasi():
+    """Elle seçilmiş küçük liste: senfoni, koro, sergi."""
+    out = []
+    for yol, tur in (("konser", "konser"), ("sergi", "sergi"), ("", "diger")):
+        l = satirlar(oku(f"{ORASI}/eskisehir/{yol}"))
+        for i, x in enumerate(l[:-3]):
+            m = re.fullmatch(r"(\d+) (\w{3})", l[i + 1])
+            if not (x.startswith(f"@@{ORASI}/eskisehir/etkinlik/") and m):
+                continue
+            ay = next((a for a in AYLAR if a.startswith(m[2])), None)
+            y = re.fullmatch(r"\w+ (?:(\d\d:\d\d) )?(.+)", l[i + 3])
+            if not ay or not y or any(o["link"] == x[2:] for o in out):
+                continue
+            ad = l[i + 2].removeprefix("Eskişehir ")
+            out.append(dict(ad=ad, tur=tur, bas=str(tarih(m[1], ay)), mekan=mekan(y[2]), fiyat=None, link=x[2:], kaynak="Orası Burası")
+                       | ({"saat": [y[1]]} if y[1] else {}))
+    return out
+
+
 def sozler(ad):
     s = set(re.findall(r"\w+", kucuk(ad).replace("â", "a")))
     return s - {"ve", "ile", "the", "tiyatro", "oyunu", "konseri", "stand", "up", "gösterisi", "eskişehir", "interaktif", "oyun", "müzikli"}
@@ -143,7 +251,7 @@ def dk(s):
     return int(s[:2]) * 60 + int(s[3:])
 
 
-def birlestir(tk, bi, el):
+def birlestir(tk, bi, ek, el):
     liste = []
     for e in el:
         if e.pop("sehirT", 0):
@@ -177,6 +285,20 @@ def birlestir(tk, bi, el):
         if not es:
             liste.append(b)
 
+    # Ek kaynaklar: yalnızca listede olmayanlar girer. Aynı gün ve benzer ad yeterli, çünkü siteler
+    # salonu farklı yazar; ama aynı ad iki ayrı salonda farklı saatteyse ikisi de kalır.
+    for e in ek:
+        es = next((x for x in liste if ayni(x, e) and x["bas"] <= e["bas"] <= x.get("bit", x["bas"])
+                   and (yer_ayni(x, e) or not (x.get("saat") and e.get("saat")) or abs(dk(x["saat"][0]) - dk(e["saat"][0])) <= 60)), None)
+        if not es:
+            liste.append(e)
+            continue
+        # Konser günde bir kez olur; farklı saat kapı açılışıdır, seans değil
+        if e["tur"] != "konser" and yer_ayni(es, e) and e.get("saat") and not any(abs(dk(e["saat"][0]) - dk(s)) < 45 for s in es.get("saat", [])):
+            es["saat"] = sorted(es.get("saat", []) + e["saat"])
+        if es.get("fiyat") is None:
+            es["fiyat"] = e["fiyat"]
+
     # Aynı kafede aynı saatteki boyama atölyeleri tek satır olur
     grup, son = {}, []
     for e in liste:
@@ -198,24 +320,42 @@ def birlestir(tk, bi, el):
 
 
 def main():
-    isler = [(takvim, "/konser", "konser"), (takvim, "/tiyatro", "tiyatro"), (takvim, "/stand-up", "standup"),
-             (takvim, "/cocuk", "cocuk"), (takvim, "/workshop", "kurs"),
-             (biletinial, "tiyatro", "tiyatro"), (biletinial, "muzik", "konser"), (biletinial, "etkinlik", "diger")]
-    with ThreadPoolExecutor(4) as h:
-        sonuc = list(h.map(lambda i: i[0](i[1], i[2]), isler))
-    for (f, yol, _), s in zip(isler, sonuc):
-        print(f"{f.__name__:11}{yol:12}{len(s):4}")
+    ana = [(takvim, "/konser", "konser"), (takvim, "/tiyatro", "tiyatro"), (takvim, "/stand-up", "standup"),
+           (takvim, "/cocuk", "cocuk"), (takvim, "/workshop", "kurs"),
+           (biletinial, "tiyatro", "tiyatro"), (biletinial, "muzik", "konser"), (biletinial, "etkinlik", "diger")]
+    ekler = [(ucretsiz,), (konserbilet,), (orasi,)]
+    hatalar = []
+
+    def dene(i):
+        try:
+            return i[0](*i[1:])
+        except Exception as h:  # bir site kapalıysa diğerleri yine yenilensin
+            hatalar.append(f"{i[0].__name__} {' '.join(i[1:])}: {h}")
+            return []
+
+    with ThreadPoolExecutor(6) as h:
+        sonuc = list(h.map(dene, ana + ekler))
+    for i, s in zip(ana + ekler, sonuc):
+        print(f"{i[0].__name__:12}{i[1] if len(i) > 1 else '':12}{len(s):4}{'' if s else '   BOŞ'}")
+    for h in hatalar:
+        print("HATA", h)
     if any(not sonuc[i] for i in (0, 1, 5, 6)):
         sys.exit("Ana kaynaklardan biri boş döndü; sayfa yapısı değişmiş olabilir. veriler.js değiştirilmedi.")
     el = json.loads((KLASOR / "elle.json").read_text("utf-8"))
-    liste = birlestir(sum(sonuc[:5], []), sum(sonuc[5:], []), el)
+    n = len(ana)
+    liste = birlestir(sum(sonuc[:5], []), sum(sonuc[5:n], []), sum(sonuc[n:], []), el)
     liste = [e for e in liste if e.get("bit", e["bas"]) >= str(BUGUN)]
+    tekil = {}
     for e in liste:
-        e["id"] = re.sub(r"\W+", "-", kucuk(f"{e['ad']} {e['bas']} {e['mekan']}")).strip("-")
-        for k in [k for k, v in e.items() if v is None]:
+        kimlik = re.sub(r"\W+", "-", kucuk(f"{e['ad']} {e['bas']} {e['mekan']}")).strip("-")
+        if kimlik in tekil:
+            tekil[kimlik]["saat"] = sorted(set(tekil[kimlik].get("saat", []) + e.get("saat", [])))
+            continue
+        e["id"] = kimlik
+        for k in [k for k, v in e.items() if v is None or v == []]:
             del e[k]
-    liste.sort(key=lambda e: (e["bas"], e.get("saat", ["99"])[0], e["ad"]))
-    assert len({e["id"] for e in liste}) == len(liste), "aynı kimlik iki kez"
+        tekil[kimlik] = e
+    liste = sorted(tekil.values(), key=lambda e: (e["bas"], e.get("saat", ["99"])[0], e["ad"]))
     govde = ",\n".join(json.dumps(e, ensure_ascii=False) for e in liste)
     (KLASOR / "veriler.js").write_text(f'window.VERI={{"guncel":"{BUGUN}","liste":[\n{govde}\n]}};\n', "utf-8")
     print("toplam", len(liste), "etkinlik")
