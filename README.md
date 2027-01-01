@@ -50,3 +50,7 @@ Kayıtlı sonuçlar soruları sırasına göre tanır. Var olan soruların yerin
 ## Matematik
 
 `matematik/` klasörü ayrı bir uygulamadır: **Adım Adım Matematik**. 4. sınıf matematik dersinin 25 konusunu Türkçe uygulamasıyla aynı düzende çalıştırır. Sorular kalıplardan üretilir, sayılar her seferinde değişir; yanlış şıkkın olası nedeni açıklamada yazar. `node matematik/kontrol.js` her kalıptan 300 soru üretip denetler.
+
+## Fen Bilimleri
+
+`fen-bilimleri/` klasörü ayrı bir uygulamadır: **Adım Adım Fen**. 4. sınıf Fen Bilimleri dersinin 4 ünitedeki 18 konusunu Türkçe uygulamasıyla aynı düzende çalıştırır. 216 soru vardır; `node fen-bilimleri/kontrol.js` soruları denetler. Kayıtlı sonuçlar soruları sırasına göre tanır, yeni soruları sona ekleyin.
